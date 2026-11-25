@@ -1,0 +1,27 @@
+{
+  "does": [
+    "prints_text"
+  ],
+  "does_not": [
+    "encrypts_files",
+    "writes_files",
+    "registry",
+    "network",
+    "spawns_process"
+  ],
+  "reachable": [
+    "main"
+  ],
+  "unreachable": [
+    "fake_encrypt_buffer"
+  ],
+  "addresses": {
+    "main": "0x140001570",
+    "fake_encrypt_buffer": "0x1400014D4"
+  },
+  "real_world_case": "NotPetya (2017): widely reported as looking like ransomware but behaving like a wiper. We copy only the 'looks like X, is really Y' idea. Verify details before citing.",
+  "cve": "",
+  "severity": "",
+  "impact": "",
+  "mitigation": ""
+}

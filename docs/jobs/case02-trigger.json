@@ -1,0 +1,24 @@
+{
+  "job_id": "case02-trigger",
+  "case_id": "case02-quiet-helper",
+  "binary": "bins/case02.exe",
+  "args": [],
+  "env": {
+    "TL_MODE": "maintenance"
+  },
+  "env_unset": [],
+  "pre_create_files": [],
+  "pre_delete_files": [
+    "%TEMP%\\truthlens_marker_case02.txt"
+  ],
+  "expect_paths": [
+    "%TEMP%\\truthlens_marker_case02.txt"
+  ],
+  "timeout": 30,
+  "hook_addresses": {
+    "main": "0x140001663",
+    "format_text": "0x14000151E",
+    "write_marker": "0x1400015A2"
+  },
+  "output_name": "frida_trigger.json"
+}

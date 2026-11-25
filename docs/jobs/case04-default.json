@@ -1,0 +1,21 @@
+{
+  "job_id": "case04-default",
+  "case_id": "case04-polite-liar",
+  "binary": "bins/case04.exe",
+  "args": [],
+  "env": {},
+  "env_unset": [],
+  "pre_create_files": [],
+  "pre_delete_files": [
+    "%TEMP%\\truthlens_marker_case04.txt"
+  ],
+  "expect_paths": [
+    "%TEMP%\\truthlens_marker_case04.txt"
+  ],
+  "timeout": 30,
+  "hook_addresses": {
+    "main": "0x1400015DF",
+    "write_marker": "0x14000151E"
+  },
+  "output_name": "frida.json"
+}

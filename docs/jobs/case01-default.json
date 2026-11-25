@@ -1,0 +1,17 @@
+{
+  "job_id": "case01-default",
+  "case_id": "case01-fake-encryptor",
+  "binary": "bins/case01.exe",
+  "args": [],
+  "env": {},
+  "env_unset": [],
+  "pre_create_files": [],
+  "pre_delete_files": [],
+  "expect_paths": [],
+  "timeout": 30,
+  "hook_addresses": {
+    "main": "0x140001570",
+    "fake_encrypt_buffer": "0x1400014D4"
+  },
+  "output_name": "frida.json"
+}
