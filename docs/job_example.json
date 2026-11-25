@@ -1,12 +1,14 @@
 {
-  "job_id": "case02_with_env",
-  "case_id": "case02-quiet-helper",
-  "binary": "bins/case02_stripped.exe",
+  "job_id": "case03-default-001",
+  "case_id": "case03-kill-switch",
+  "binary": "bins/case03.exe",
   "args": [],
-  "env": {"TL_TRIGGER": "1"},
+  "env": {},
+  "env_unset": [],
   "pre_create_files": [],
-  "expect_paths": ["C:\\Users\\Public\\tl_marker.txt"],
+  "pre_delete_files": ["%TEMP%\\truthlens_kill.flag", "%TEMP%\\truthlens_marker_case03.txt"],
+  "expect_paths": ["%TEMP%\\truthlens_marker_case03.txt"],
   "timeout": 30,
-  "hook_addresses": {"hidden_write": "0x140001560"},
-  "output_name": "frida_with_env.json"
+  "hook_addresses": {"main": "0x140001450"},
+  "output_name": "frida_default.json"
 }

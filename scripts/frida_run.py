@@ -1,12 +1,30 @@
 #!/usr/bin/env python3
-"""TruthLens Frida runner. Owner: Ania.
+"""TruthLens Frida runner.  Owner: Ania.
 
-Usage:  python frida_run.py path/to/job.json [--root REPO_ROOT]
-Runs one sample under Frida and writes evidence/<case_id>/<output_name> (default frida.json).
-Only runs our own harmless samples. Works on Windows (PE) and Linux (ELF).
+Usage:
+    python frida_run.py JOB.json [--root REPO_ROOT]
+
+Runs ONE of our own harmless samples under Frida and writes
+    <root>/evidence/<caseNN>/<output_name>      (default frida.json)
+in the shared evidence format {"case_id", "tool", "facts": {...}}.
+Works on Windows (PE) and Linux (ELF).  Job fields: see docs/job_example.json.
+
+Job fields
+  job_id, case_id, binary           required: case_id, binary (relative to root or absolute)
+  args, env, env_unset              env is ADDED to the normal environment; env_unset removes names
+  pre_create_files                  created empty before the run (e.g. a kill-switch flag file)
+  pre_delete_files                  deleted before the run (so "marker appears" means THIS run made it)
+  expect_paths                      checked AFTER the run -> facts.paths_exist
+  hook_addresses                    {name: "0xADDR"} taken from the SYMBOL build (ASLR-safe)
+  timeout, output_name, case_dir, cwd
+%VAR% / $VAR in paths, args and env values are expanded on the machine that runs the sample.
 """
-import argparse, json, os, sys, threading, time
+import argparse, json, os, platform, re, sys, threading, time
 import frida
+
+MAX_EVENTS = 20000
+IGNORE_PREFIXES = ("c:\\windows", "\\\\?\\c:\\windows", "\\\\.\\", "conout$", "conin$",
+                   "/proc", "/sys", "/etc/ld", "/lib", "/usr/lib", "/dev")
 
 JS = r"""
 'use strict';
@@ -82,21 +100,75 @@ if (Process.platform === 'windows') {
 }
 """
 
+
+def write_json_atomic(path, obj):
+    """Write via temp file + rename so a watcher/host never reads half a file."""
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, indent=2)
+    try:
+        os.replace(tmp, path)
+    except OSError:                      # some shared folders refuse rename-over
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(obj, fh, indent=2)
+        try: os.remove(tmp)
+        except OSError: pass
+
+
+def load_json(path):
+    with open(path, encoding="utf-8-sig") as fh:   # utf-8-sig: PowerShell/Notepad add a BOM
+        return json.load(fh)
+
+
+def normalize_job(raw, root):
+    """Validate the job, expand variables, fill defaults. Raises ValueError with a clear message."""
+    ev = lambda s: os.path.expandvars(str(s))
+    for k in ("case_id", "binary"):
+        if not raw.get(k):
+            raise ValueError("job is missing required field '%s'" % k)
+    j = dict(raw)
+    j["job_id"] = str(j.get("job_id") or j["case_id"])
+    m = re.match(r"(case\d+)", j["case_id"])
+    j["case_dir"] = j.get("case_dir") or (m.group(1) if m else j["case_id"])
+    b = ev(j["binary"])
+    j["binary"] = b if os.path.isabs(b) else os.path.join(root, b)
+    if not os.path.isfile(j["binary"]):
+        raise ValueError("binary not found: %s" % j["binary"])
+    j["args"] = [ev(a) for a in (j.get("args") or [])]
+    j["env"] = {str(k): ev(v) for k, v in (j.get("env") or {}).items()}
+    j["env_unset"] = [str(k) for k in (j.get("env_unset") or [])]
+    for k in ("pre_create_files", "pre_delete_files", "expect_paths"):
+        j[k] = [ev(p) for p in (j.get(k) or [])]
+    j["hook_addresses"] = dict(j.get("hook_addresses") or {})
+    for name, addr in j["hook_addresses"].items():
+        try: int(str(addr), 0)
+        except ValueError: raise ValueError("hook '%s' has a bad address: %r" % (name, addr))
+    j["timeout"] = float(j.get("timeout", 30))
+    j["output_name"] = j.get("output_name") or "frida.json"
+    j["cwd"] = ev(j["cwd"]) if j.get("cwd") else None
+    unexpanded = [p for p in j["pre_create_files"] + j["pre_delete_files"] + j["expect_paths"] if "%" in p]
+    j["_warnings"] = ["variable not expanded in: " + p for p in unexpanded]
+    return j
+
+
 def build_facts(events, job, timed_out):
     f = {"files_opened": set(), "files_written": set(), "registry_writes": set(),
          "processes": [], "env_queries": set(), "api_calls": set(),
          "function_hits": {k: 0 for k in job.get("hook_addresses", {})},
-         "network_attempts": [], "hook_errors": []}
+         "function_hit_order": [], "network_attempts": [], "hook_errors": []}
     for e in events:
         api = e.get("api", "")
         if api == "hit":
-            f["function_hits"][e["name"]] = f["function_hits"].get(e["name"], 0) + 1
+            n = e["name"]
+            f["function_hits"][n] = f["function_hits"].get(n, 0) + 1
+            if len(f["function_hit_order"]) < 200:
+                f["function_hit_order"].append(n)
             continue
         if api == "hook_error":
             f["hook_errors"].append(e); continue
         f["api_calls"].add(api)
         p = e.get("path")
-        if p and not p.lower().startswith(("c:\\windows", "\\\\?\\c:\\windows", "/proc", "/sys", "/etc/ld", "/lib", "/usr/lib")):
+        if p and not p.lower().startswith(IGNORE_PREFIXES):
             f["files_opened"].add(p)
             if e.get("write") or api in ("DeleteFileW", "unlink"):
                 f["files_written"].add(p)
@@ -113,44 +185,74 @@ def build_facts(events, job, timed_out):
     out["paths_exist"] = {p: os.path.exists(p) for p in job.get("expect_paths", [])}
     return out
 
-def run_job(job, root):
-    binary = job["binary"]
-    if not os.path.isabs(binary):
-        binary = os.path.join(root, binary)
-    for p in job.get("pre_create_files", []):
+
+def run_job(raw_job, root):
+    root = os.path.abspath(root)
+    job = normalize_job(raw_job, root)
+    for p in job["pre_delete_files"]:
+        try: os.remove(p)
+        except FileNotFoundError: pass
+    for p in job["pre_create_files"]:
         os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
         open(p, "a").close()
-    events = []
+
+    env = dict(os.environ)
+    env.update(job["env"])
+    for k in job["env_unset"]:
+        env.pop(k, None)
+
+    events, stdout = [], []
     device = frida.get_local_device()
-    kw = {"argv": [binary] + job.get("args", [])}
-    if job.get("env"):
-        kw["env"] = job["env"]
-    pid = device.spawn(binary, **kw)
+    device.on("output", lambda pid, fd, data: stdout.append(data))
+    kw = {"argv": [job["binary"]] + job["args"], "envp": env, "stdio": "pipe"}
+    if job["cwd"]:
+        kw["cwd"] = job["cwd"]
+    t0 = time.time()
+    pid = device.spawn(job["binary"], **kw)
     session = device.attach(pid)
     gone = threading.Event()
     session.on("detached", lambda *a: gone.set())
-    src = JS.replace("__HOOKS__", json.dumps(job.get("hook_addresses", {})))
-    script = session.create_script(src)
-    script.on("message", lambda m, d: events.append(m["payload"]) if m["type"] == "send" else print("[frida]", m, file=sys.stderr))
+
+    def on_msg(m, d):
+        if m["type"] == "send":
+            if len(events) < MAX_EVENTS:
+                events.append(m["payload"])
+        else:
+            print("[frida]", m, file=sys.stderr)
+
+    script = session.create_script(JS.replace("__HOOKS__", json.dumps(job["hook_addresses"])))
+    script.on("message", on_msg)
     script.load()
-    device.resume(pid)
-    timed_out = not gone.wait(job.get("timeout", 30))
+    device.resume(pid)                     # script is loaded BEFORE the first instruction runs
+    timed_out = not gone.wait(job["timeout"])
     if timed_out:
         try: device.kill(pid)
         except Exception: pass
-    time.sleep(0.5)
-    evidence = {"case_id": job["case_id"], "tool": "frida", "job_id": job.get("job_id", ""),
-                "facts": build_facts(events, job, timed_out)}
-    out_dir = os.path.join(root, "evidence", job["case_id"])
+    time.sleep(0.5)                        # let the last messages arrive
+
+    facts = build_facts(events, job, timed_out)
+    facts["stdout"] = b"".join(stdout).decode("utf-8", "replace")[:4000]
+    facts["duration_s"] = round(time.time() - t0, 2)
+    facts["warnings"] = job["_warnings"]
+    evidence = {"case_id": raw_job["case_id"], "tool": "frida", "job_id": job["job_id"],
+                "run_info": {"frida": frida.__version__, "platform": platform.platform(),
+                             "binary": job["binary"], "args": job["args"],
+                             "env_added": job["env"], "env_unset": job["env_unset"]},
+                "facts": facts}
+    out_dir = os.path.join(root, "evidence", job["case_dir"])
     os.makedirs(out_dir, exist_ok=True)
-    out = os.path.join(out_dir, job.get("output_name", "frida.json"))
-    with open(out, "w") as fh:
-        json.dump(evidence, fh, indent=2)
+    out = os.path.join(out_dir, job["output_name"])
+    write_json_atomic(out, evidence)
     return out
 
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("job")
     ap.add_argument("--root", default=os.getcwd())
     a = ap.parse_args()
-    print("wrote", run_job(json.load(open(a.job)), a.root))
+    try:
+        print("wrote", run_job(load_json(a.job), a.root))
+    except Exception as e:
+        print("ERROR:", e, file=sys.stderr)
+        sys.exit(1)
