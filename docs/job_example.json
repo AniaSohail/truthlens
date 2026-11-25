@@ -10,5 +10,5 @@
   "expect_paths": ["%TEMP%\\truthlens_marker_case03.txt"],
   "timeout": 30,
   "hook_addresses": {"main": "0x140001450"},
-  "output_name": "frida_default.json"
+  "output_name": "frida.json"
 }
