@@ -1,0 +1,5 @@
+restricted/
+*.vmdk
+*.iso
+__pycache__/
+queue/taken/
