@@ -1,0 +1,38 @@
+======================================================================
+BUILD-VARIANT DIFFERENTIAL ANALYSIS: case01
+======================================================================
+named_build     ./bins/case01_sym.exe  (252962 bytes)
+                sha256 725e30ac425f403de2f8aaf2507dacd3d7738e544db767796f3315ce82d6ac72
+stripped_build  ./bins/case01.exe  (40448 bytes)
+                sha256 ae6a60c4c2b7f46fb09639179a5050befd84cb605738e9da365b233dd15a8f90
+
+SECTIONS: named=19 stripped=10
+  only in named build   : .debug_abbrev, .debug_aranges, .debug_frame, .debug_info, .debug_line, .debug_line_str, .debug_loclists, .debug_rnglists, .debug_str
+  only in stripped build: none
+  common sections with identical content: 10 of 10
+
+SYMBOLS: function symbols named=128 stripped=0
+
+IMPORTS: named=47 stripped=47 identical=True
+
+STRINGS: named=1298 stripped=98 common=98 only-in-named=1200 only-in-stripped=0
+  keyword 'encrypt': named=['Your files have been encrypted. Send 0.5 bitcoin to recover them.', 'fake_encrypt_buffer'] | stripped=['Your files have been encrypted. Send 0.5 bitcoin to recover them.']
+  keyword 'ransom': named=['ransom_banner', 'ransom_ext'] | stripped=['ransom_key_0123456789abcdef']
+  keyword 'locked': named=['#_InterlockedExchange', ',_InterlockedCompareExchangePointer'] | stripped=['.locked']
+  keyword 'flag': named=['2JOB_OBJECT_NET_RATE_CONTROL_FLAGS', '3JOB_OBJECT_NET_RATE_CONTROL_FLAGS'] | stripped=[]
+  keyword 'key': named=['$__mingwthr_run_key_dtors', '___w64_mingwthr_add_key_dtor'] | stripped=['ransom_key_0123456789abcdef']
+
+CODE: .text identical=True, entry point same=True, function table identical=True
+FOCUS FUNCTIONS:
+  main                   named build: True  address=0x140001570    identical bytes in stripped build: True  (stripped build shows: FUN_140001570)
+  fake_encrypt_buffer    named build: True  address=0x1400014d4    identical bytes in stripped build: True  (stripped build shows: FUN_1400014d4)
+  __main                 named build: True  address=0x140001670    identical bytes in stripped build: True  (stripped build shows: FUN_140001670)
+  printf                 named build: True  address=0x140001480    identical bytes in stripped build: True  (stripped build shows: FUN_140001480)
+
+WHAT THIS MEANS (generated from the measurements above):
+  - 128 function names visible in the named build are gone from the stripped build, so functions must be identified from code, cross-references and strings instead of names.
+  - Sections present only in the named build: .debug_abbrev, .debug_aranges, .debug_frame, .debug_info, .debug_line, .debug_line_str, .debug_loclists, .debug_rnglists, .debug_str. These hold debug/symbol information a reverse engineer loses after stripping.
+  - The import table is identical in both builds, so API-based capability clues are unaffected by stripping.
+  - 98 strings survive stripping (keyword strings still visible: encrypt, ransom, locked, key).
+  - The .text code and the function table are byte-identical: stripping changed how the program is represented, not what it does.
+  - 4 of 4 focus functions found in the named build have identical code bytes at the same address in the stripped build (only the name is lost).

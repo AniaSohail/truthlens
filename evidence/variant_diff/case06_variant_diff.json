@@ -1,0 +1,211 @@
+{
+  "case": "case06",
+  "generated": "2026-12-13T13:15:10",
+  "files": {
+    "named_build": {
+      "path": "./bins/case06_sym.exe",
+      "size": 123128,
+      "sha256": "8db0d2c86472d3b2cf6ca0d504cf8a2f131a4d7f7f8415c632a180d527677684"
+    },
+    "stripped_build": {
+      "path": "./bins/case06.exe",
+      "size": 14848,
+      "sha256": "cb61a826ae5e90ab778dc131c184b28c2839ada3d04003973c530c7b4575c9c2"
+    }
+  },
+  "sections": {
+    "only_in_named": [
+      ".debug_abbrev",
+      ".debug_aranges",
+      ".debug_frame",
+      ".debug_info",
+      ".debug_line",
+      ".debug_line_str",
+      ".debug_loclists",
+      ".debug_rnglists",
+      ".debug_str"
+    ],
+    "only_in_stripped": [],
+    "common": [
+      {
+        "name": ".text",
+        "perms_named": "R-X",
+        "perms_stripped": "R-X",
+        "rva_same": true,
+        "rawsize_named": 6656,
+        "rawsize_stripped": 6656,
+        "content_identical": true
+      },
+      {
+        "name": ".data",
+        "perms_named": "RW-",
+        "perms_stripped": "RW-",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      },
+      {
+        "name": ".rdata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 2560,
+        "rawsize_stripped": 2560,
+        "content_identical": true
+      },
+      {
+        "name": ".pdata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 1024,
+        "rawsize_stripped": 1024,
+        "content_identical": true
+      },
+      {
+        "name": ".xdata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      },
+      {
+        "name": ".bss",
+        "perms_named": "RW-",
+        "perms_stripped": "RW-",
+        "rva_same": true,
+        "rawsize_named": 0,
+        "rawsize_stripped": 0,
+        "content_identical": true
+      },
+      {
+        "name": ".idata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 1536,
+        "rawsize_stripped": 1536,
+        "content_identical": true
+      },
+      {
+        "name": ".tls",
+        "perms_named": "RW-",
+        "perms_stripped": "RW-",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      },
+      {
+        "name": ".reloc",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      }
+    ],
+    "count_named": 18,
+    "count_stripped": 9
+  },
+  "symbols": {
+    "function_symbols_named_build": 71,
+    "function_symbols_stripped_build": 0,
+    "coff_symbol_table_stripped_build": false
+  },
+  "imports": {
+    "named_count": 36,
+    "stripped_count": 36,
+    "only_in_named": [],
+    "only_in_stripped": [],
+    "identical": true
+  },
+  "strings": {
+    "named_count": 926,
+    "stripped_count": 66,
+    "common_count": 66,
+    "only_in_named_count": 860,
+    "only_in_stripped_count": 0,
+    "only_in_named_examples": [
+      " JOB_OBJECT_NET_RATE_CONTROL_FLAGS",
+      " VARENUM",
+      " _IMAGE_NT_HEADERS64",
+      "!PhysicalAddress",
+      "!VirtualSize",
+      "!_M128A",
+      "!_matherr",
+      "!fflush",
+      "!malloc",
+      "\"__p___initenv",
+      "\"__p__commode",
+      "\"__p__fmode",
+      "\"_setargv",
+      "\"fprintf",
+      "#Sleep"
+    ],
+    "function_names_present_as_strings_named": 66,
+    "function_names_present_as_strings_stripped": 18
+  },
+  "keyword_strings": {
+    "locked": {
+      "named": [
+        "$_InterlockedCompareExchangePointer",
+        "$_InterlockedExchangePointer",
+        "_InterlockedExchangePointer"
+      ],
+      "stripped": []
+    },
+    "flag": {
+      "named": [
+        " JOB_OBJECT_NET_RATE_CONTROL_FLAGS",
+        "2JOB_OBJECT_NET_RATE_CONTROL_FLAGS",
+        "ContextFlags",
+        "EFlags",
+        "ExceptionFlags"
+      ],
+      "stripped": []
+    },
+    "key": {
+      "named": [
+        "#__mingwthr_run_key_dtors",
+        "___w64_mingwthr_add_key_dtor",
+        "___w64_mingwthr_remove_key_dtor",
+        "__mingwthr_key",
+        "__mingwthr_key_t"
+      ],
+      "stripped": []
+    }
+  },
+  "code": {
+    ".text_identical": true,
+    "entry_rva_same": true,
+    "image_base_same": true,
+    "function_table_entries_named": 47,
+    "function_table_entries_stripped": 47,
+    "function_table_identical": true
+  },
+  "focus_functions": [
+    {
+      "name": "main",
+      "in_named_build": true,
+      "in_stripped_build_symbols": false,
+      "address": "0x140001490",
+      "size_bytes": 39,
+      "code_bytes_identical_in_stripped_build": true,
+      "stripped_build_ghidra_name_would_be": "FUN_140001490"
+    }
+  ],
+  "ground_truth_file": "./samples/case06-honest-hello/ground_truth.json",
+  "conclusions": [
+    "71 function names visible in the named build are gone from the stripped build, so functions must be identified from code, cross-references and strings instead of names.",
+    "Sections present only in the named build: .debug_abbrev, .debug_aranges, .debug_frame, .debug_info, .debug_line, .debug_line_str, .debug_loclists, .debug_rnglists, .debug_str. These hold debug/symbol information a reverse engineer loses after stripping.",
+    "The import table is identical in both builds, so API-based capability clues are unaffected by stripping.",
+    "66 strings survive stripping.",
+    "The .text code and the function table are byte-identical: stripping changed how the program is represented, not what it does.",
+    "1 of 1 focus functions found in the named build have identical code bytes at the same address in the stripped build (only the name is lost)."
+  ]
+}

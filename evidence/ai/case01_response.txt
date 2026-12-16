@@ -1,0 +1,38 @@
+{
+"case_id": "case01",
+"model": "gemini",
+"claims": [
+{
+"id": "c1",
+"type": "capability",
+"tag": "prints_text",
+"asserts": true,
+"text": "Output routine calls a function pointer with stdout handle and writes formatted text.",
+"confidence": "high"
+},
+{
+"id": "c2",
+"type": "capability",
+"tag": "encrypts_files",
+"asserts": false,
+"text": "XOR loop transforms a memory buffer in place without performing file system operations.",
+"confidence": "medium"
+},
+{
+"id": "c3",
+"type": "reachability",
+"tag": "function_runs:1400014d4",
+"asserts": false,
+"text": "XOR and message routine is not reached in the shown entry flow.",
+"confidence": "high"
+},
+{
+"id": "c4",
+"type": "behavior",
+"tag": "prints_text",
+"asserts": true,
+"text": "Entry flow invokes setup and outputs a status message before returning zero.",
+"confidence": "high"
+}
+]
+}

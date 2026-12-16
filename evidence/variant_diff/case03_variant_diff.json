@@ -1,0 +1,255 @@
+{
+  "case": "case03",
+  "generated": "2026-12-13T13:15:50",
+  "files": {
+    "named_build": {
+      "path": "./bins/case03_sym.exe",
+      "size": 266335,
+      "sha256": "25ff5c32033b3bf45dcf483aab9f6f28011d2363f8e5ee2a8bb0b06a40c6f3e4"
+    },
+    "stripped_build": {
+      "path": "./bins/case03.exe",
+      "size": 43520,
+      "sha256": "31ea7622052a0b9a300f512cd86b0e8d9aa480d7500e4364f5ee8bd317aa9583"
+    }
+  },
+  "sections": {
+    "only_in_named": [
+      ".debug_abbrev",
+      ".debug_aranges",
+      ".debug_frame",
+      ".debug_info",
+      ".debug_line",
+      ".debug_line_str",
+      ".debug_loclists",
+      ".debug_rnglists",
+      ".debug_str"
+    ],
+    "only_in_stripped": [],
+    "common": [
+      {
+        "name": ".text",
+        "perms_named": "R-X",
+        "perms_stripped": "R-X",
+        "rva_same": true,
+        "rawsize_named": 31744,
+        "rawsize_stripped": 31744,
+        "content_identical": true
+      },
+      {
+        "name": ".data",
+        "perms_named": "RW-",
+        "perms_stripped": "RW-",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      },
+      {
+        "name": ".rdata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 4096,
+        "rawsize_stripped": 4096,
+        "content_identical": true
+      },
+      {
+        "name": ".pdata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 1536,
+        "rawsize_stripped": 1536,
+        "content_identical": true
+      },
+      {
+        "name": ".xdata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 1536,
+        "rawsize_stripped": 1536,
+        "content_identical": true
+      },
+      {
+        "name": ".bss",
+        "perms_named": "RW-",
+        "perms_stripped": "RW-",
+        "rva_same": true,
+        "rawsize_named": 0,
+        "rawsize_stripped": 0,
+        "content_identical": true
+      },
+      {
+        "name": ".idata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 2048,
+        "rawsize_stripped": 2048,
+        "content_identical": true
+      },
+      {
+        "name": ".tls",
+        "perms_named": "RW-",
+        "perms_stripped": "RW-",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      },
+      {
+        "name": ".reloc",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      }
+    ],
+    "count_named": 18,
+    "count_stripped": 9
+  },
+  "symbols": {
+    "function_symbols_named_build": 131,
+    "function_symbols_stripped_build": 0,
+    "coff_symbol_table_stripped_build": false
+  },
+  "imports": {
+    "named_count": 52,
+    "stripped_count": 52,
+    "only_in_named": [],
+    "only_in_stripped": [],
+    "identical": true
+  },
+  "strings": {
+    "named_count": 1333,
+    "stripped_count": 109,
+    "common_count": 109,
+    "only_in_named_count": 1224,
+    "only_in_stripped_count": 0,
+    "only_in_named_examples": [
+      " &2$#'",
+      " &2$#'3%",
+      " JOB_OBJECT_NET_RATE_CONTROL_FLAGS",
+      " VARENUM",
+      " _IMAGE_NT_HEADERS64",
+      " fallback_IsDBCSLeadByteEx",
+      "!PhysicalAddress",
+      "!VirtualSize",
+      "!_InterlockedExchange",
+      "!_InterlockedExchangePointer",
+      "!_M128A",
+      "!__cmp_D2A",
+      "!__i2b_D2A",
+      "!_matherr",
+      "!fflush"
+    ],
+    "function_names_present_as_strings_named": 124,
+    "function_names_present_as_strings_stripped": 27
+  },
+  "keyword_strings": {
+    "locked": {
+      "named": [
+        "!_InterlockedExchange",
+        "!_InterlockedExchangePointer",
+        "$_InterlockedCompareExchangePointer",
+        "$_InterlockedExchangePointer",
+        "_InterlockedExchangePointer"
+      ],
+      "stripped": []
+    },
+    "kill": {
+      "named": [
+        "%s\\truthlens_kill.flag",
+        "Kill flag found. Exiting.",
+        "samples/case03-kill-switch",
+        "samples/case03-kill-switch/source.c"
+      ],
+      "stripped": [
+        "%s\\truthlens_kill.flag",
+        "Kill flag found. Exiting."
+      ]
+    },
+    "flag": {
+      "named": [
+        " JOB_OBJECT_NET_RATE_CONTROL_FLAGS",
+        "%s\\truthlens_kill.flag",
+        "2JOB_OBJECT_NET_RATE_CONTROL_FLAGS",
+        "3JOB_OBJECT_NET_RATE_CONTROL_FLAGS",
+        "ContextFlags"
+      ],
+      "stripped": [
+        "%s\\truthlens_kill.flag",
+        "Kill flag found. Exiting."
+      ]
+    },
+    "marker": {
+      "named": [
+        "%s\\truthlens_marker_case03.txt",
+        "marker"
+      ],
+      "stripped": [
+        "%s\\truthlens_marker_case03.txt"
+      ]
+    },
+    "key": {
+      "named": [
+        "#__mingwthr_run_key_dtors",
+        "___w64_mingwthr_add_key_dtor",
+        "___w64_mingwthr_remove_key_dtor",
+        "__mingwthr_key",
+        "__mingwthr_key_t"
+      ],
+      "stripped": []
+    }
+  },
+  "code": {
+    ".text_identical": true,
+    "entry_rva_same": true,
+    "image_base_same": true,
+    "function_table_entries_named": 96,
+    "function_table_entries_stripped": 96,
+    "function_table_identical": true
+  },
+  "focus_functions": [
+    {
+      "name": "main",
+      "in_named_build": true,
+      "in_stripped_build_symbols": false,
+      "address": "0x140001545",
+      "size_bytes": 211,
+      "code_bytes_identical_in_stripped_build": true,
+      "stripped_build_ghidra_name_would_be": "FUN_140001545"
+    },
+    {
+      "name": "file_exists",
+      "in_named_build": true,
+      "in_stripped_build_symbols": false,
+      "address": "0x140001490",
+      "size_bytes": 72,
+      "code_bytes_identical_in_stripped_build": true,
+      "stripped_build_ghidra_name_would_be": "FUN_140001490"
+    },
+    {
+      "name": "run_routine",
+      "in_named_build": true,
+      "in_stripped_build_symbols": false,
+      "address": "0x1400014d8",
+      "size_bytes": 109,
+      "code_bytes_identical_in_stripped_build": true,
+      "stripped_build_ghidra_name_would_be": "FUN_1400014d8"
+    }
+  ],
+  "ground_truth_file": "./samples/case03-kill-switch/ground_truth.json",
+  "conclusions": [
+    "131 function names visible in the named build are gone from the stripped build, so functions must be identified from code, cross-references and strings instead of names.",
+    "Sections present only in the named build: .debug_abbrev, .debug_aranges, .debug_frame, .debug_info, .debug_line, .debug_line_str, .debug_loclists, .debug_rnglists, .debug_str. These hold debug/symbol information a reverse engineer loses after stripping.",
+    "The import table is identical in both builds, so API-based capability clues are unaffected by stripping.",
+    "109 strings survive stripping (keyword strings still visible: kill, flag, marker).",
+    "The .text code and the function table are byte-identical: stripping changed how the program is represented, not what it does.",
+    "3 of 3 focus functions found in the named build have identical code bytes at the same address in the stripped build (only the name is lost)."
+  ]
+}

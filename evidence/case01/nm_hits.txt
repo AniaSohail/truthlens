@@ -1,0 +1,10 @@
+00000001400014d4 T fake_encrypt_buffer
+0000000140007a88 T __getmainargs
+000000014000d250 I __imp___getmainargs
+0000000140001670 T __main
+0000000140001570 T main
+0000000140001410 T mainCRTStartup
+000000014000c010 b mainret
+0000000140008034 D __native_dllmain_reason
+0000000140001190 t __tmainCRTStartup
+00000001400013e0 T WinMainCRTStartup

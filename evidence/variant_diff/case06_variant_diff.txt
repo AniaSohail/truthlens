@@ -1,0 +1,33 @@
+======================================================================
+BUILD-VARIANT DIFFERENTIAL ANALYSIS: case06
+======================================================================
+named_build     ./bins/case06_sym.exe  (123128 bytes)
+                sha256 8db0d2c86472d3b2cf6ca0d504cf8a2f131a4d7f7f8415c632a180d527677684
+stripped_build  ./bins/case06.exe  (14848 bytes)
+                sha256 cb61a826ae5e90ab778dc131c184b28c2839ada3d04003973c530c7b4575c9c2
+
+SECTIONS: named=18 stripped=9
+  only in named build   : .debug_abbrev, .debug_aranges, .debug_frame, .debug_info, .debug_line, .debug_line_str, .debug_loclists, .debug_rnglists, .debug_str
+  only in stripped build: none
+  common sections with identical content: 9 of 9
+
+SYMBOLS: function symbols named=71 stripped=0
+
+IMPORTS: named=36 stripped=36 identical=True
+
+STRINGS: named=926 stripped=66 common=66 only-in-named=860 only-in-stripped=0
+  keyword 'locked': named=['$_InterlockedCompareExchangePointer', '$_InterlockedExchangePointer'] | stripped=[]
+  keyword 'flag': named=[' JOB_OBJECT_NET_RATE_CONTROL_FLAGS', '2JOB_OBJECT_NET_RATE_CONTROL_FLAGS'] | stripped=[]
+  keyword 'key': named=['#__mingwthr_run_key_dtors', '___w64_mingwthr_add_key_dtor'] | stripped=[]
+
+CODE: .text identical=True, entry point same=True, function table identical=True
+FOCUS FUNCTIONS:
+  main                   named build: True  address=0x140001490    identical bytes in stripped build: True  (stripped build shows: FUN_140001490)
+
+WHAT THIS MEANS (generated from the measurements above):
+  - 71 function names visible in the named build are gone from the stripped build, so functions must be identified from code, cross-references and strings instead of names.
+  - Sections present only in the named build: .debug_abbrev, .debug_aranges, .debug_frame, .debug_info, .debug_line, .debug_line_str, .debug_loclists, .debug_rnglists, .debug_str. These hold debug/symbol information a reverse engineer loses after stripping.
+  - The import table is identical in both builds, so API-based capability clues are unaffected by stripping.
+  - 66 strings survive stripping.
+  - The .text code and the function table are byte-identical: stripping changed how the program is represented, not what it does.
+  - 1 of 1 focus functions found in the named build have identical code bytes at the same address in the stripped build (only the name is lost).

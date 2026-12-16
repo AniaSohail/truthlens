@@ -1,0 +1,21 @@
+{
+  "case_id": "case06-honest-hello",
+  "tool": "capa",
+  "facts": {
+    "capabilities": [
+      "allocate or change RW memory",
+      "allocate or change RWX memory",
+      "change memory protection",
+      "contain a thread local storage (.tls) section",
+      "contain loop",
+      "delay execution",
+      "enumerate PE sections",
+      "get thread local storage value",
+      "parse PE header",
+      "terminate process"
+    ],
+    "attack": [
+      "Execution::Shared Modules [T1129]"
+    ]
+  }
+}

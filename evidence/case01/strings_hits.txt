@@ -1,0 +1,2 @@
+Your files have been encrypted. Send 0.5 bitcoin to recover them.
+ransom_key_0123456789abcdef
