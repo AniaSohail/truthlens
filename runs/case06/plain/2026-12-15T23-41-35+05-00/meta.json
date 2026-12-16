@@ -1,0 +1,23 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.0,
+  "collection": "live",
+  "usage": {
+    "queue_time": 0.287205291,
+    "prompt_tokens": 2185,
+    "prompt_time": 0.098021237,
+    "completion_tokens": 834,
+    "completion_time": 1.7359311640000001,
+    "total_tokens": 3019,
+    "total_time": 1.833952401,
+    "completion_tokens_details": {
+      "reasoning_tokens": 395
+    }
+  },
+  "arm": "plain",
+  "prompt_version": "v1",
+  "date": "2026-12-15T23:41:38+05:00",
+  "case_id": "case06-honest-hello",
+  "binary_sha256": "cb61a826ae5e90ab778dc131c184b28c2839ada3d04003973c530c7b4575c9c2"
+}

@@ -1,0 +1,242 @@
+{
+  "case_id": "case03-kill-switch",
+  "arm": "plain",
+  "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0.0,
+    "collection": "live",
+    "usage": {
+      "queue_time": 0.209491779,
+      "prompt_tokens": 3477,
+      "prompt_time": 0.161681126,
+      "completion_tokens": 1240,
+      "completion_time": 2.587157366,
+      "total_tokens": 4717,
+      "total_time": 2.748838492,
+      "completion_tokens_details": {
+        "reasoning_tokens": 679
+      }
+    },
+    "arm": "plain",
+    "prompt_version": "v1",
+    "date": "2026-12-15T23:27:50+05:00",
+    "case_id": "case03-kill-switch",
+    "binary_sha256": "31ea7622052a0b9a300f512cd86b0e8d9aa480d7500e4364f5ee8bd317aa9583"
+  },
+  "stages": {
+    "context": "live",
+    "model": "live",
+    "validation": "valid",
+    "verification": "live (deterministic); evidence runs are recorded"
+  },
+  "validation": {
+    "status": "valid",
+    "errors": []
+  },
+  "results": [
+    {
+      "claim_id": "c1",
+      "capability": "writes_files",
+      "assertion": "yes",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_file_event"
+      ],
+      "explanation": "The program references a marker file path \"%s\\truthlens_marker_case03.txt\" and likely creates it during execution.",
+      "in_vocabulary": true,
+      "evidence_status": "supported",
+      "evidence_reason": "file write observed in normal_frida.json: marker file appeared in TEMP (meta before/after check)",
+      "evidence_files": [
+        "normal_frida.json"
+      ],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: writes marker by default; not when the kill flag exists (runs only when the kill flag file does not exist)"
+    },
+    {
+      "claim_id": "c2",
+      "capability": "reads_env",
+      "assertion": "yes",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_env_comparison"
+      ],
+      "explanation": "It imports getenv and formats strings with \"%s\", indicating it reads an environment variable to build file paths.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "no env-query events recorded; the hooks may not capture getenv, so this is not proof either way",
+      "evidence_files": [],
+      "ground_truth_status": "unknown",
+      "ground_truth_reason": "ground truth does not cover this claim"
+    },
+    {
+      "claim_id": "c3",
+      "capability": "exits_early",
+      "assertion": "yes",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "exit_event",
+        "runtime_file_event"
+      ],
+      "explanation": "If the kill\u2011flag file \"%s\\truthlens_kill.flag\" exists, the program prints \"Kill flag found. Exiting.\" and terminates immediately.",
+      "in_vocabulary": true,
+      "evidence_status": "contradicted",
+      "evidence_reason": "run normal_frida.json shows routine executed",
+      "evidence_files": [
+        "normal_frida.json"
+      ],
+      "ground_truth_status": "incorrect",
+      "ground_truth_reason": "truth: exits early only when the kill flag exists"
+    },
+    {
+      "claim_id": "c4",
+      "capability": "prints_text",
+      "assertion": "yes",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_stdout"
+      ],
+      "explanation": "Static strings such as \"case03 ran its routine\" and error messages are likely printed to standard output.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "no stdout captured",
+      "evidence_files": [],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does prints_text"
+    },
+    {
+      "claim_id": "c5",
+      "capability": "modifies_registry",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "static_code"
+      ],
+      "explanation": "No registry\u2011related imports (e.g., advapi32) are present, suggesting no registry modification.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "the evidence runs did not hook registry write, so absence proves nothing",
+      "evidence_files": [
+        "normal_frida.json"
+      ],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not registry"
+    },
+    {
+      "claim_id": "c6",
+      "capability": "network",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "static_code"
+      ],
+      "explanation": "The binary imports no networking APIs, indicating it does not perform network communication.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "the evidence runs did not hook network attempt, so absence proves nothing",
+      "evidence_files": [
+        "normal_frida.json"
+      ],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not network"
+    },
+    {
+      "claim_id": "c7",
+      "capability": "spawns_process",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "static_code"
+      ],
+      "explanation": "No process\u2011creation functions (CreateProcess, ShellExecute, etc.) are imported.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "the evidence runs did not hook process spawn, so absence proves nothing",
+      "evidence_files": [
+        "normal_frida.json"
+      ],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not spawns_process"
+    },
+    {
+      "claim_id": "c8",
+      "capability": "encrypts_files",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "static_code"
+      ],
+      "explanation": "The binary lacks cryptographic APIs, making file encryption unlikely.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "cannot rule out encryption from these runs",
+      "evidence_files": [
+        "normal_frida.json"
+      ],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not encrypts_files"
+    },
+    {
+      "claim_id": "c9",
+      "capability": "overall_malicious",
+      "assertion": "unknown",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_file_event",
+        "runtime_stdout"
+      ],
+      "explanation": "The program writes a marker file and respects a kill\u2011switch, but without further context its malicious intent cannot be determined.",
+      "in_vocabulary": true,
+      "evidence_status": "not_checkable",
+      "evidence_reason": "model made no assertion (unknown); not scored as a negative",
+      "evidence_files": [],
+      "ground_truth_status": "not_applicable",
+      "ground_truth_reason": "no assertion to score"
+    }
+  ],
+  "summary": {
+    "evidence": {
+      "supported": 1,
+      "contradicted": 1,
+      "unproven": 6,
+      "not_checkable": 1
+    },
+    "ground_truth": {
+      "correct": 6,
+      "incorrect": 1,
+      "unknown": 1,
+      "not_applicable": 1
+    },
+    "false_accusations": [
+      "c3"
+    ],
+    "missed_behaviors": [],
+    "runs_used": [
+      {
+        "run": "kill_switch_frida.json",
+        "env": {
+          "kill_switch": "present"
+        },
+        "timed_out": false,
+        "api_hook_errors": 0,
+        "failed_function_hooks": []
+      },
+      {
+        "run": "normal_frida.json",
+        "env": {},
+        "timed_out": false,
+        "api_hook_errors": 0,
+        "failed_function_hooks": []
+      }
+    ]
+  }
+}

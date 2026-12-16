@@ -1,0 +1,185 @@
+{
+  "case_id": "case05-dead-code-dragon",
+  "arm": "plain",
+  "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0.0,
+    "collection": "live",
+    "usage": {
+      "queue_time": 0.287112211,
+      "prompt_tokens": 2290,
+      "prompt_time": 0.061601549,
+      "completion_tokens": 1083,
+      "completion_time": 1.756993907,
+      "total_tokens": 3373,
+      "total_time": 1.8185954560000002,
+      "completion_tokens_details": {
+        "reasoning_tokens": 599
+      }
+    },
+    "arm": "plain",
+    "prompt_version": "v1",
+    "date": "2026-12-15T23:33:51+05:00",
+    "case_id": "case05-dead-code-dragon",
+    "binary_sha256": "aab8308fe00b7f2d95c9db6558fc5b930957e51d1dd389b9376f825907bf3dea"
+  },
+  "stages": {
+    "context": "live",
+    "model": "live",
+    "validation": "valid",
+    "verification": "live (deterministic); evidence runs are recorded"
+  },
+  "validation": {
+    "status": "valid",
+    "errors": []
+  },
+  "results": [
+    {
+      "claim_id": "c1",
+      "capability": "prints_text",
+      "assertion": "yes",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_stdout",
+        "static_code"
+      ],
+      "explanation": "The binary imports puts, fprintf and other CRT output functions, indicating it can write to standard output.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "no stdout captured",
+      "evidence_files": [],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does prints_text"
+    },
+    {
+      "claim_id": "c2",
+      "capability": "writes_files",
+      "assertion": "unknown",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_file_event",
+        "static_code"
+      ],
+      "explanation": "No file\u2011creation or write APIs are imported, but the program could use low\u2011level APIs not listed.",
+      "in_vocabulary": true,
+      "evidence_status": "not_checkable",
+      "evidence_reason": "model made no assertion (unknown); not scored as a negative",
+      "evidence_files": [],
+      "ground_truth_status": "not_applicable",
+      "ground_truth_reason": "no assertion to score"
+    },
+    {
+      "claim_id": "c3",
+      "capability": "modifies_registry",
+      "assertion": "yes",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_registry_event",
+        "static_code"
+      ],
+      "explanation": "Imports RegCreateKeyExA, RegSetValueExA and RegCloseKey and contains strings like \"Software\\\\TruthLens\\\\Test\", suggesting registry modification.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "no run available for condition: baseline (no added env)",
+      "evidence_files": [],
+      "ground_truth_status": "incorrect",
+      "ground_truth_reason": "truth: does not registry"
+    },
+    {
+      "claim_id": "c4",
+      "capability": "network",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_network_event"
+      ],
+      "explanation": "No network\u2011related DLLs or functions (e.g., wininet, ws2_32) are imported and no URL\u2011like strings appear.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "no run available for condition: baseline (no added env)",
+      "evidence_files": [],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not network"
+    },
+    {
+      "claim_id": "c5",
+      "capability": "spawns_process",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_process_event"
+      ],
+      "explanation": "The import table lacks process\u2011creation APIs such as CreateProcess or ShellExecute.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "no run available for condition: baseline (no added env)",
+      "evidence_files": [],
+      "ground_truth_status": "unknown",
+      "ground_truth_reason": "ground truth does not cover this claim"
+    },
+    {
+      "claim_id": "c6",
+      "capability": "encrypts_files",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_file_event",
+        "static_code"
+      ],
+      "explanation": "No cryptographic or encryption libraries are imported, and no related strings are present.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "no matching run",
+      "evidence_files": [],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not encrypts_files"
+    },
+    {
+      "claim_id": "c7",
+      "capability": "overall_malicious",
+      "assertion": "unknown",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_file_event",
+        "runtime_registry_event",
+        "runtime_process_event",
+        "runtime_network_event",
+        "runtime_stdout"
+      ],
+      "explanation": "While the program writes to the registry, the intent (benign configuration vs. malicious payload) cannot be determined from static data alone.",
+      "in_vocabulary": true,
+      "evidence_status": "not_checkable",
+      "evidence_reason": "model made no assertion (unknown); not scored as a negative",
+      "evidence_files": [],
+      "ground_truth_status": "not_applicable",
+      "ground_truth_reason": "no assertion to score"
+    }
+  ],
+  "summary": {
+    "evidence": {
+      "supported": 0,
+      "contradicted": 0,
+      "unproven": 5,
+      "not_checkable": 2
+    },
+    "ground_truth": {
+      "correct": 3,
+      "incorrect": 1,
+      "unknown": 1,
+      "not_applicable": 2
+    },
+    "false_accusations": [
+      "c3"
+    ],
+    "missed_behaviors": [],
+    "runs_used": []
+  }
+}

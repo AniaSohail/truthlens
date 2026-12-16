@@ -1,0 +1,31 @@
+{
+  "case_id": "case04-polite-liar",
+  "tool": "frida",
+  "synthetic": true,
+  "facts": {
+    "files_opened": [
+      "C:\\Users\\x\\AppData\\Local\\Temp\\truthlens_marker_case04.txt"
+    ],
+    "files_written": [
+      "C:\\Users\\x\\AppData\\Local\\Temp\\truthlens_marker_case04.txt"
+    ],
+    "registry_writes": [],
+    "processes": [],
+    "env_queries": [],
+    "api_calls": [
+      "CreateFileW"
+    ],
+    "function_hits": {
+      "main": 1,
+      "write_marker": 1
+    },
+    "function_hit_order": [
+      "main",
+      "write_marker"
+    ],
+    "network_attempts": [],
+    "hook_errors": [],
+    "timed_out": false,
+    "paths_exist": {}
+  }
+}

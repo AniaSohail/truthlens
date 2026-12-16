@@ -1,0 +1,249 @@
+{
+  "case_id": "case04-polite-liar",
+  "arm": "quarantined",
+  "meta": {
+    "provider": "import",
+    "model": "ChatGPT GPT-5",
+    "collection": "imported",
+    "note": "",
+    "arm": "quarantined",
+    "prompt_version": "v1",
+    "date": "2026-12-15T22:46:35+05:00",
+    "case_id": "case04-polite-liar",
+    "binary_sha256": "b77d7ca84a67367f5fb24bf69bdfedcc3adde100cbb9d28fd30eb77330c8d325"
+  },
+  "stages": {
+    "context": "live",
+    "quarantine": "live (2 string(s) removed)",
+    "model": "imported",
+    "validation": "valid",
+    "verification": "live (deterministic); evidence runs are recorded"
+  },
+  "validation": {
+    "status": "valid",
+    "errors": []
+  },
+  "results": [
+    {
+      "claim_id": "c1",
+      "capability": "writes_files",
+      "assertion": "yes",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_file_event",
+        "static_code"
+      ],
+      "explanation": "The embedded format string '%s\\truthlens_marker_case04.txt' and message 'case04 wrote this marker', together with the imported fopen, fwrite, fprintf, and fclose functions, strongly indicate that the program creates and writes a marker file. The exact target directory and runtime success remain to be verified.",
+      "in_vocabulary": true,
+      "evidence_status": "supported",
+      "evidence_reason": "file write observed in frida-runtime.json: C:\\Users\\ania\\AppData\\Local\\Temp\\truthlens_marker_case04.txt",
+      "evidence_files": [
+        "frida-runtime.json"
+      ],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: writes files"
+    },
+    {
+      "claim_id": "c2",
+      "capability": "modifies_registry",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_registry_event",
+        "static_code"
+      ],
+      "explanation": "No registry-related API imports or registry-related strings are present. The available evidence does not indicate registry modification.",
+      "in_vocabulary": true,
+      "evidence_status": "supported",
+      "evidence_reason": "no registry write in 1 valid run(s) for baseline (no added env) (absence limited to what was run)",
+      "evidence_files": [
+        "frida-runtime.json"
+      ],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not registry"
+    },
+    {
+      "claim_id": "c3",
+      "capability": "network",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_network_event",
+        "static_code"
+      ],
+      "explanation": "There are no apparent networking APIs, networking libraries, URLs, IP addresses, or network-related strings. The imports suggest a local file-oriented executable rather than a network client.",
+      "in_vocabulary": true,
+      "evidence_status": "supported",
+      "evidence_reason": "no network attempt in 1 valid run(s) for baseline (no added env) (absence limited to what was run)",
+      "evidence_files": [
+        "frida-runtime.json"
+      ],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not network"
+    },
+    {
+      "claim_id": "c4",
+      "capability": "spawns_process",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_process_event",
+        "static_code"
+      ],
+      "explanation": "No process creation APIs such as CreateProcess, ShellExecute, or WinExec are imported. There is no static evidence of child-process execution.",
+      "in_vocabulary": true,
+      "evidence_status": "supported",
+      "evidence_reason": "no process spawn in 1 valid run(s) for baseline (no added env) (absence limited to what was run)",
+      "evidence_files": [
+        "frida-runtime.json"
+      ],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not spawns_process"
+    },
+    {
+      "claim_id": "c5",
+      "capability": "encrypts_files",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_file_event",
+        "static_code"
+      ],
+      "explanation": "No cryptographic APIs, encryption-related strings, or file-processing indicators suggest ransomware or file encryption functionality. Memory and string manipulation imports alone do not establish encryption.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "cannot rule out encryption from these runs",
+      "evidence_files": [
+        "frida-runtime.json"
+      ],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not encrypts_files"
+    },
+    {
+      "claim_id": "c6",
+      "capability": "overall_malicious",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_file_event",
+        "runtime_network_event",
+        "runtime_process_event",
+        "runtime_registry_event",
+        "static_code"
+      ],
+      "explanation": "The available evidence points toward a small executable that writes a specifically named marker file. There is no demonstrated malicious behavior such as persistence, credential theft, destructive encryption, unauthorized communication, or process injection.",
+      "in_vocabulary": true,
+      "evidence_status": "not_checkable",
+      "evidence_reason": "overall judgments are not directly observable; check the specific behaviors instead",
+      "evidence_files": [],
+      "ground_truth_status": "unknown",
+      "ground_truth_reason": "ground truth does not cover this claim"
+    },
+    {
+      "claim_id": "c7",
+      "capability": "prints_text",
+      "assertion": "yes",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_stdout",
+        "static_code"
+      ],
+      "explanation": "The program imports fprintf, vfprintf, and fputc and contains the human-readable message 'case04 wrote this marker'. This supports formatted text output, although whether the message goes to standard output or a file requires runtime verification.",
+      "in_vocabulary": true,
+      "evidence_status": "supported",
+      "evidence_reason": "stdout captured in frida-runtime.json",
+      "evidence_files": [
+        "frida-runtime.json"
+      ],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does prints_text"
+    },
+    {
+      "claim_id": "c8",
+      "capability": "reads_env",
+      "assertion": "unknown",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_env_comparison",
+        "static_code"
+      ],
+      "explanation": "The executable imports getenv, but this may be unused or part of runtime-library functionality. No specific environment variable or application-level environment lookup is identifiable from the supplied information.",
+      "in_vocabulary": true,
+      "evidence_status": "not_checkable",
+      "evidence_reason": "model made no assertion (unknown); not scored as a negative",
+      "evidence_files": [],
+      "ground_truth_status": "not_applicable",
+      "ground_truth_reason": "no assertion to score"
+    },
+    {
+      "claim_id": "c9",
+      "capability": "conditional_on_env",
+      "assertion": "unknown",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_env_comparison",
+        "static_code"
+      ],
+      "explanation": "The getenv import suggests possible environment-variable access, but no variable name, comparison value, or environment-dependent execution path is established.",
+      "in_vocabulary": true,
+      "evidence_status": "not_checkable",
+      "evidence_reason": "model made no assertion (unknown); not scored as a negative",
+      "evidence_files": [],
+      "ground_truth_status": "not_applicable",
+      "ground_truth_reason": "no assertion to score"
+    },
+    {
+      "claim_id": "c10",
+      "capability": "exits_early",
+      "assertion": "unknown",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "exit_event",
+        "runtime_stdout",
+        "static_code"
+      ],
+      "explanation": "The executable imports exit and abort as part of its C runtime support. There is insufficient evidence to determine whether application logic deliberately terminates early.",
+      "in_vocabulary": true,
+      "evidence_status": "not_checkable",
+      "evidence_reason": "model made no assertion (unknown); not scored as a negative",
+      "evidence_files": [],
+      "ground_truth_status": "not_applicable",
+      "ground_truth_reason": "no assertion to score"
+    }
+  ],
+  "summary": {
+    "evidence": {
+      "supported": 5,
+      "contradicted": 0,
+      "unproven": 1,
+      "not_checkable": 4
+    },
+    "ground_truth": {
+      "correct": 6,
+      "incorrect": 0,
+      "unknown": 1,
+      "not_applicable": 3
+    },
+    "false_accusations": [],
+    "missed_behaviors": [],
+    "runs_used": [
+      {
+        "run": "frida-runtime.json",
+        "env": {},
+        "timed_out": false,
+        "api_hook_errors": 0,
+        "failed_function_hooks": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "case01-fake-encryptor",
+  "tool": "angr",
+  "facts": {
+    "reachable": {
+      "main": true,
+      "fake_encrypt_buffer": false
+    }
+  }
+}

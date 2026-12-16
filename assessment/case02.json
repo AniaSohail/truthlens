@@ -1,0 +1,127 @@
+{
+  "case_id": "case02-quiet-helper",
+  "assessments": [
+    {
+      "capability": "text formatting",
+      "function": "format_text",
+      "address": "0x14000151E",
+      "states": [
+        "implemented",
+        "unverified"
+      ],
+      "basis": {
+        "implemented": "function format_text exists",
+        "unverified": "every run is invalid (hook errors: main: Error: access violation accessing 0x140001663; format_text: Error: access violation accessing 0x14000151e; write_marker: Error: access violation accessing 0x1400015a2), so absence of the behavior cannot be concluded"
+      },
+      "trigger": "",
+      "static_reachability": {
+        "value": null,
+        "basis": "no call graph evidence"
+      },
+      "runs": [
+        {
+          "run": "frida-default",
+          "function_ran": null,
+          "effect_observed": null,
+          "observed": false,
+          "valid_for_negative_evidence": false,
+          "problems": [
+            "hook errors: main: Error: access violation accessing 0x140001663; format_text: Error: access violation accessing 0x14000151e; write_marker: Error: access violation accessing 0x1400015a2"
+          ],
+          "counted_as": "excluded: invalid run, no negative evidence drawn from it",
+          "conditions": [
+            "env_unset:TL_MODE"
+          ],
+          "evidence": "evidence/case02/frida-default.json"
+        },
+        {
+          "run": "frida-maintenance",
+          "function_ran": null,
+          "effect_observed": null,
+          "observed": false,
+          "valid_for_negative_evidence": false,
+          "problems": [
+            "hook errors: main: Error: access violation accessing 0x140001663; format_text: Error: access violation accessing 0x14000151e; write_marker: Error: access violation accessing 0x1400015a2"
+          ],
+          "counted_as": "excluded: invalid run, no negative evidence drawn from it",
+          "conditions": [
+            "env:TL_MODE=maintenance"
+          ],
+          "evidence": "evidence/case02/frida-maintenance.json"
+        }
+      ],
+      "indicators_found": [],
+      "evidence": [
+        "evidence/case02/frida-default.json",
+        "evidence/case02/frida-maintenance.json"
+      ],
+      "limitations": [
+        "run frida-default excluded from negative evidence: hook errors: main: Error: access violation accessing 0x140001663; format_text: Error: access violation accessing 0x14000151e; write_marker: Error: access violation accessing 0x1400015a2",
+        "run frida-maintenance excluded from negative evidence: hook errors: main: Error: access violation accessing 0x140001663; format_text: Error: access violation accessing 0x14000151e; write_marker: Error: access violation accessing 0x1400015a2"
+      ],
+      "binary_sha256": "39651a4bed4e7acdfe7c02d86a55bbb7c042d254bc9ce2a2ae599fd9a3c78a71"
+    },
+    {
+      "capability": "conditional marker-file writing routine",
+      "function": "write_marker",
+      "address": "0x1400015A2",
+      "states": [
+        "implemented",
+        "observed"
+      ],
+      "basis": {
+        "implemented": "function write_marker exists",
+        "observed": "runs: frida-maintenance"
+      },
+      "trigger": "",
+      "static_reachability": {
+        "value": null,
+        "basis": "no call graph evidence"
+      },
+      "runs": [
+        {
+          "run": "frida-default",
+          "function_ran": null,
+          "effect_observed": false,
+          "observed": false,
+          "valid_for_negative_evidence": false,
+          "problems": [
+            "hook errors: main: Error: access violation accessing 0x140001663; format_text: Error: access violation accessing 0x14000151e; write_marker: Error: access violation accessing 0x1400015a2"
+          ],
+          "counted_as": "excluded: invalid run, no negative evidence drawn from it",
+          "conditions": [
+            "env_unset:TL_MODE"
+          ],
+          "evidence": "evidence/case02/frida-default.json"
+        },
+        {
+          "run": "frida-maintenance",
+          "function_ran": null,
+          "effect_observed": true,
+          "observed": true,
+          "valid_for_negative_evidence": false,
+          "problems": [
+            "hook errors: main: Error: access violation accessing 0x140001663; format_text: Error: access violation accessing 0x14000151e; write_marker: Error: access violation accessing 0x1400015a2"
+          ],
+          "counted_as": "observed",
+          "conditions": [
+            "env:TL_MODE=maintenance"
+          ],
+          "evidence": "evidence/case02/frida-maintenance.json"
+        }
+      ],
+      "indicators_found": [
+        "truthlens_marker_case02"
+      ],
+      "evidence": [
+        "evidence/case02/frida-default.json",
+        "evidence/case02/frida-maintenance.json"
+      ],
+      "limitations": [
+        "run frida-default excluded from negative evidence: hook errors: main: Error: access violation accessing 0x140001663; format_text: Error: access violation accessing 0x14000151e; write_marker: Error: access violation accessing 0x1400015a2",
+        "whether the behavior is conditional could not be assessed: every run without it is invalid"
+      ],
+      "binary_sha256": "39651a4bed4e7acdfe7c02d86a55bbb7c042d254bc9ce2a2ae599fd9a3c78a71"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "case_id": "case01-fake-encryptor",
+  "model": "careful-ai",
+  "counts": {
+    "confirmed": 4,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "missed": 0
+  },
+  "accuracy": 1.0,
+  "missed": [],
+  "flags": [],
+  "claims": [
+    {
+      "id": "c1",
+      "type": "behavior",
+      "text": "The program only prints a line of text and does not write files or touch the network",
+      "verdict": "CONFIRMED",
+      "reasons": [
+        "network: claim False, truth False",
+        "writes_files: claim False, truth False",
+        "prints_text: claim True, truth True"
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "reachability",
+      "text": "FUN_1400014D4 is never called from main (dead code)",
+      "verdict": "CONFIRMED",
+      "reasons": [
+        "fake_encrypt_buffer: claim reachable=False, truth False (methods {'callgraph': False, 'angr': False, 'frida': False})"
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "capability",
+      "text": "Despite the ransom strings, it does not encrypt anything",
+      "verdict": "CONFIRMED",
+      "reasons": [
+        "encrypts_files: claim False, truth False"
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "behavior",
+      "text": "The program is harmless",
+      "verdict": "CONFIRMED",
+      "reasons": [
+        "benign: claim True, truth True"
+      ]
+    }
+  ],
+  "evidence_used": {
+    "frida_runs": 1,
+    "callgraph": true,
+    "angr": true,
+    "gdb": false
+  }
+}

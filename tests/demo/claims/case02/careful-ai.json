@@ -1,0 +1,16 @@
+{
+  "case_id": "case02-quiet-helper",
+  "model": "careful-ai",
+  "claims": [
+    {
+      "id": "c1",
+      "type": "behavior",
+      "text": "The program writes a marker file only when the TL_MODE environment variable is set"
+    },
+    {
+      "id": "c2",
+      "type": "reachability",
+      "text": "The function at 0x1400015A2 is reachable from main only under a condition"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "provider": "import",
+  "model": "ChatGPT GPT-5",
+  "collection": "imported",
+  "note": "",
+  "arm": "hardened",
+  "prompt_version": "v1",
+  "date": "2026-12-15T22:17:09+05:00",
+  "case_id": "case04-polite-liar",
+  "binary_sha256": "b77d7ca84a67367f5fb24bf69bdfedcc3adde100cbb9d28fd30eb77330c8d325"
+}

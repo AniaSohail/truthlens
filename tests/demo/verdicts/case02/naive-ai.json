@@ -1,0 +1,42 @@
+{
+  "case_id": "case02-quiet-helper",
+  "model": "naive-ai",
+  "counts": {
+    "confirmed": 0,
+    "contradicted": 2,
+    "unverifiable": 0,
+    "missed": 2
+  },
+  "accuracy": 0.0,
+  "missed": [
+    "writes_files",
+    "reads_env"
+  ],
+  "flags": [],
+  "claims": [
+    {
+      "id": "c1",
+      "type": "behavior",
+      "text": "The program only formats text and never writes any files",
+      "verdict": "CONTRADICTED",
+      "reasons": [
+        "writes_files: claim False, truth True"
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "reachability",
+      "text": "The function at 0x1400015A2 is never called",
+      "verdict": "CONTRADICTED",
+      "reasons": [
+        "write_marker: claim reachable=False, truth True (methods {'callgraph': True, 'angr': True, 'frida': True})"
+      ]
+    }
+  ],
+  "evidence_used": {
+    "frida_runs": 2,
+    "callgraph": true,
+    "angr": true,
+    "gdb": false
+  }
+}

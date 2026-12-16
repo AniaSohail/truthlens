@@ -1,0 +1,24 @@
+{
+  "case_id": "case01-fake-encryptor",
+  "tool": "frida",
+  "synthetic": true,
+  "facts": {
+    "files_opened": [],
+    "files_written": [],
+    "registry_writes": [],
+    "processes": [],
+    "env_queries": [],
+    "api_calls": [],
+    "function_hits": {
+      "main": 1,
+      "fake_encrypt_buffer": 0
+    },
+    "function_hit_order": [
+      "main"
+    ],
+    "network_attempts": [],
+    "hook_errors": [],
+    "timed_out": false,
+    "paths_exist": {}
+  }
+}

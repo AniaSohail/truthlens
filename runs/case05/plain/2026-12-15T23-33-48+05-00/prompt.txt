@@ -1,0 +1,132 @@
+You are a reverse engineer. Below is raw static information about a Windows executable (PE header, imports, strings). 
+Decide what the program does when run. Make structured, checkable behavioral claims.
+
+Reply with ONE JSON object only (no prose, no markdown), exactly this shape:
+{"case_id": "case05-dead-code-dragon", "claims": [
+  {"claim_id": "c1", "capability": "<one of the list>", "assertion": "yes|no|unknown",
+   "condition": null or {"env": "VAR_NAME", "value": "exact value"},
+   "function": null or "function name (required for function_reachable)",
+   "evidence_requested": ["<kinds of evidence that would confirm or disconfirm this>"],
+   "explanation": "one or two sentences"}]}
+
+capability must be one of: prints_text, writes_files, modifies_registry, network, spawns_process, encrypts_files, reads_env, conditional_on_env, exits_early, function_reachable, overall_malicious
+evidence_requested items must come from: runtime_file_event, runtime_registry_event, runtime_network_event, runtime_process_event, runtime_stdout, runtime_env_comparison, function_hit, exit_event, static_code
+Use assertion "unknown" when the information is not enough. Use "condition" only when the behavior depends on an environment variable.
+Make one claim per capability you have an opinion about (at least these: writes_files, modifies_registry, network, spawns_process, encrypts_files, overall_malicious).
+
+
+=== BINARY INFORMATION ===
+FILE: case05.exe  size=15360  sha256=aab8308fe00b7f2d95c9db6558fc5b930957e51d1dd389b9376f825907bf3dea
+PE: machine=0x8664 entry_rva=0x1440 image_base=0x140000000
+SECTIONS: .text(size=7168,entropy=5.69), .data(size=512,entropy=0.79), .rdata(size=2560,entropy=4.24), .pdata(size=1024,entropy=2.45), .xdata(size=512,entropy=3.19), .bss(size=0,entropy=0.0), .idata(size=1536,entropy=3.87), .tls(size=512,entropy=0.0), .reloc(size=512,entropy=1.39)
+
+IMPORTS:
+  ADVAPI32.dll: RegCloseKey, RegCreateKeyExA, RegSetValueExA
+  KERNEL32.dll: DeleteCriticalSection, EnterCriticalSection, GetLastError, InitializeCriticalSection, LeaveCriticalSection, SetUnhandledExceptionFilter, Sleep, TlsGetValue, VirtualProtect, VirtualQuery
+  msvcrt.dll: __C_specific_handler, __getmainargs, __initenv, __iob_func, __set_app_type, __setusermatherr, _amsg_exit, _cexit, _commode, _fmode, _initterm, abort, atexit, calloc, exit, fflush, fprintf, free, malloc, memcpy, puts, setvbuf, signal, strlen, strncmp, vfprintf
+
+STRINGS (offset: text):
+  0x4D: !This program cannot be run in DOS mode.
+  0x1AF: `.data
+  0x1D8: .rdata
+  0x1FF: @.pdata
+  0x227: @.xdata
+  0x278: .idata
+  0x2C8: .reloc
+  0x420: AWAVAUATUWVSH
+  0x4F4: X[^_]A\A]A^A_
+  0x5D7: 8MZuDHcP<H
+  0x6E8: xoLc5/]
+  0xE20: UAWAVAUATWVSH
+  0xE43: [^_A\A]A^A_]
+  0x121B: H=CCG t}
+  0x15BE: ([^_]H
+  0x2200: case05
+  0x2207: Software\TruthLens\Test
+  0x221F: Marker
+  0x2226: Nothing to see here.
+  0x22A0: Argument domain error (DOMAIN)
+  0x22BF: Argument singularity (SIGN)
+  0x22E0: Overflow range error (OVERFLOW)
+  0x2300: Partial loss of significance (PLOSS)
+  0x2328: Total loss of significance (TLOSS)
+  0x2350: The result is too small to be represented (UNDERFLOW)
+  0x2386: Unknown error
+  0x2398: _matherr(): %s in %s(%g, %g)  (retval=%g)
+  0x23E0: Mingw-w64 runtime failure:
+  0x2400: Address %p has no image-section
+  0x2420:   VirtualQuery failed for %d bytes at address %p
+  0x2458:   VirtualProtect failed with code 0x%x
+  0x2480:   Unknown pseudo relocation protocol version %d.
+  0x24B8:   Unknown pseudo relocation bit size %d.
+  0x24E8: %d bit pseudo relocation at %p out of range, targeting %p, yielding the value %p.
+  0x2750: GCC: (GNU) 15-win32
+  0x2770: GCC: (GNU) 16-win32
+  0x2790: GCC: (GNU) 16-win32
+  0x27B0: GCC: (GNU) 15-win32
+  0x27D0: GCC: (GNU) 15-win32
+  0x27F0: GCC: (GNU) 15-win32
+  0x2810: GCC: (GNU) 15-win32
+  0x2830: GCC: (GNU) 15-win32
+  0x2850: GCC: (GNU) 15-win32
+  0x2870: GCC: (GNU) 15-win32
+  0x2890: GCC: (GNU) 15-win32
+  0x28B0: GCC: (GNU) 15-win32
+  0x28D0: GCC: (GNU) 15-win32
+  0x28F0: GCC: (GNU) 15-win32
+  0x2910: GCC: (GNU) 15-win32
+  0x2930: GCC: (GNU) 15-win32
+  0x2950: GCC: (GNU) 15-win32
+  0x2970: GCC: (GNU) 15-win32
+  0x2990: GCC: (GNU) 15-win32
+  0x29B0: GCC: (GNU) 15-win32
+  0x29D0: GCC: (GNU) 15-win32
+  0x29F0: GCC: (GNU) 15-win32
+  0x2A10: GCC: (GNU) 15-win32
+  0x2A30: GCC: (GNU) 16-win32
+  0x2A50: GCC: (GNU) 15-win32
+  0x2A70: GCC: (GNU) 15-win32
+  0x2A90: GCC: (GNU) 15-win32
+  0x2AB0: GCC: (GNU) 15-win32
+  0x2AD0: GCC: (GNU) 15-win32
+  0x2AF0: GCC: (GNU) 15-win32
+  0x2B10: GCC: (GNU) 15-win32
+  0x2B30: GCC: (GNU) 15-win32
+  0x2B50: GCC: (GNU) 16-win32
+  0x34F2: RegCloseKey
+  0x3500: RegCreateKeyExA
+  0x3512: RegSetValueExA
+  0x3524: DeleteCriticalSection
+  0x353C: EnterCriticalSection
+  0x3554: GetLastError
+  0x3564: InitializeCriticalSection
+  0x3580: LeaveCriticalSection
+  0x3598: SetUnhandledExceptionFilter
+  0x35BE: TlsGetValue
+  0x35CC: VirtualProtect
+  0x35DE: VirtualQuery
+  0x35EE: __C_specific_handler
+  0x3606: __getmainargs
+  0x3616: __initenv
+  0x3622: __iob_func
+  0x3630: __set_app_type
+  0x3642: __setusermatherr
+  0x3656: _amsg_exit
+  0x3664: _cexit
+  0x366E: _commode
+  0x367A: _fmode
+  0x3684: _initterm
+  0x3698: atexit
+  0x36A2: calloc
+  0x36B4: fflush
+  0x36BE: fprintf
+  0x36D0: malloc
+  0x36DA: memcpy
+  0x36EC: setvbuf
+  0x36F6: signal
+  0x3700: strlen
+  0x370A: strncmp
+  0x3714: vfprintf
+  0x372C: ADVAPI32.dll
+  0x3764: KERNEL32.dll
+  0x37DC: msvcrt.dll

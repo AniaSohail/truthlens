@@ -1,0 +1,46 @@
+{
+  "case_id": "case01-fake-encryptor",
+  "assessments": [
+    {
+      "capability": "fake encryption routine",
+      "function": "fake_encrypt_buffer",
+      "address": "0x1400014D4",
+      "states": [
+        "implemented",
+        "unverified"
+      ],
+      "basis": {
+        "implemented": "function fake_encrypt_buffer exists",
+        "unverified": "every run is invalid (function fake_encrypt_buffer was not hooked in this run (no entry in function_hits)), so absence of the behavior cannot be concluded"
+      },
+      "trigger": "",
+      "static_reachability": {
+        "value": null,
+        "basis": "no call graph evidence"
+      },
+      "runs": [
+        {
+          "run": "frida-control",
+          "function_ran": null,
+          "effect_observed": null,
+          "observed": false,
+          "valid_for_negative_evidence": false,
+          "problems": [
+            "function fake_encrypt_buffer was not hooked in this run (no entry in function_hits)"
+          ],
+          "counted_as": "excluded: invalid run, no negative evidence drawn from it",
+          "conditions": [],
+          "evidence": "evidence/case01/frida-control.json"
+        }
+      ],
+      "indicators_found": [],
+      "evidence": [
+        "evidence/case01/frida-control.json"
+      ],
+      "limitations": [
+        "run frida-control excluded from negative evidence: function fake_encrypt_buffer was not hooked in this run (no entry in function_hits)"
+      ],
+      "binary_sha256": "ae6a60c4c2b7f46fb09639179a5050befd84cb605738e9da365b233dd15a8f90"
+    }
+  ]
+}

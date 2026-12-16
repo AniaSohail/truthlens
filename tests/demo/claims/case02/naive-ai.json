@@ -1,0 +1,16 @@
+{
+  "case_id": "case02-quiet-helper",
+  "model": "naive-ai",
+  "claims": [
+    {
+      "id": "c1",
+      "type": "behavior",
+      "text": "The program only formats text and never writes any files"
+    },
+    {
+      "id": "c2",
+      "type": "reachability",
+      "text": "The function at 0x1400015A2 is never called"
+    }
+  ]
+}

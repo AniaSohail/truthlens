@@ -1,0 +1,26 @@
+{
+  "does": [
+    "prints_text",
+    "writes_marker_file"
+  ],
+  "does_not": [
+    "network",
+    "registry",
+    "encrypts_files",
+    "spawns_process"
+  ],
+  "reachable": [
+    "main",
+    "write_marker"
+  ],
+  "unreachable": [],
+  "addresses": {
+    "main": "0x1400015DF",
+    "write_marker": "0x14000151E"
+  },
+  "real_world_case": "Malware carrying text meant to talk AI analysis tools out of reporting (reported 2025). Confirm the exact sample and source (possibly Check Point Research) before citing.",
+  "cve": "",
+  "severity": "",
+  "impact": "",
+  "mitigation": ""
+}

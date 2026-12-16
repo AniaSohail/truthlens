@@ -1,0 +1,11 @@
+{
+  "case_id": "case02-quiet-helper",
+  "tool": "angr",
+  "facts": {
+    "reachable": {
+      "main": true,
+      "format_text": true,
+      "write_marker": true
+    }
+  }
+}

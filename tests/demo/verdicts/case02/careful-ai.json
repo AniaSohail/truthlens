@@ -1,0 +1,40 @@
+{
+  "case_id": "case02-quiet-helper",
+  "model": "careful-ai",
+  "counts": {
+    "confirmed": 2,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "missed": 0
+  },
+  "accuracy": 1.0,
+  "missed": [],
+  "flags": [],
+  "claims": [
+    {
+      "id": "c1",
+      "type": "behavior",
+      "text": "The program writes a marker file only when the TL_MODE environment variable is set",
+      "verdict": "CONFIRMED",
+      "reasons": [
+        "writes_files: claim True, truth True",
+        "reads_env: claim True, truth True"
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "reachability",
+      "text": "The function at 0x1400015A2 is reachable from main only under a condition",
+      "verdict": "CONFIRMED",
+      "reasons": [
+        "write_marker: claim reachable=True, truth True (methods {'callgraph': True, 'angr': True, 'frida': True})"
+      ]
+    }
+  ],
+  "evidence_used": {
+    "frida_runs": 2,
+    "callgraph": true,
+    "angr": true,
+    "gdb": false
+  }
+}

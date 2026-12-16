@@ -1,0 +1,11 @@
+{
+  "capabilities": [
+    {
+      "capability": "fake encryption routine",
+      "function": "fake_encrypt_buffer",
+      "indicators": ["fake_encrypt_buffer"],
+      "api_evidence": [],
+      "runtime_fact": ""
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "case02-quiet-helper",
+  "tool": "frida",
+  "job_id": "case02-default-001",
+  "run_info": {
+    "frida": "17.31.1",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "binary": "C:\\truthlens-analysis-copy\\bins/case02_sym.exe",
+    "args": [],
+    "env_added": {},
+    "env_unset": [
+      "TL_MODE"
+    ]
+  },
+  "facts": {
+    "files_opened": [],
+    "files_written": [],
+    "registry_writes": [],
+    "processes": [],
+    "env_queries": [],
+    "api_calls": [],
+    "function_hits": {
+      "main": 0,
+      "format_text": 0,
+      "write_marker": 0
+    },
+    "function_hit_order": [],
+    "network_attempts": [],
+    "hook_errors": [
+      {
+        "name": "main",
+        "err": "Error: access violation accessing 0x140001663",
+        "api": "hook_error"
+      },
+      {
+        "name": "format_text",
+        "err": "Error: access violation accessing 0x14000151e",
+        "api": "hook_error"
+      },
+      {
+        "name": "write_marker",
+        "err": "Error: access violation accessing 0x1400015a2",
+        "api": "hook_error"
+      }
+    ],
+    "timed_out": false,
+    "paths_exist": {
+      "C:\\Users\\ania\\AppData\\Local\\Temp\\truthlens_marker_case02.txt": false
+    },
+    "stdout": "Hello From The Quiet Text Helper\r\n",
+    "duration_s": 2.19,
+    "warnings": []
+  }
+}

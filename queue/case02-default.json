@@ -1,0 +1,18 @@
+﻿{
+  "job_id": "case02-default-001",
+  "case_id": "case02-quiet-helper",
+  "binary": "bins/case02_sym.exe",
+  "args": [],
+  "env": {},
+  "env_unset": ["TL_MODE"],
+  "pre_create_files": [],
+  "pre_delete_files": ["%TEMP%\\truthlens_marker_case02.txt"],
+  "expect_paths": ["%TEMP%\\truthlens_marker_case02.txt"],
+  "timeout": 30,
+  "hook_addresses": {
+    "main": "0x140001663",
+    "format_text": "0x14000151E",
+    "write_marker": "0x1400015A2"
+  },
+  "output_name": "frida-default.json"
+}

@@ -1,0 +1,30 @@
+{
+  "case_id": "case02-quiet-helper",
+  "tool": "frida",
+  "synthetic": true,
+  "facts": {
+    "files_opened": [],
+    "files_written": [],
+    "registry_writes": [],
+    "processes": [],
+    "env_queries": [
+      "TL_MODE"
+    ],
+    "api_calls": [
+      "getenv"
+    ],
+    "function_hits": {
+      "main": 1,
+      "format_text": 1,
+      "write_marker": 0
+    },
+    "function_hit_order": [
+      "main",
+      "format_text"
+    ],
+    "network_attempts": [],
+    "hook_errors": [],
+    "timed_out": false,
+    "paths_exist": {}
+  }
+}

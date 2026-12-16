@@ -1,0 +1,23 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.0,
+  "collection": "live",
+  "usage": {
+    "queue_time": 0.287915877,
+    "prompt_tokens": 3560,
+    "prompt_time": 0.145429947,
+    "completion_tokens": 1559,
+    "completion_time": 3.226000342,
+    "total_tokens": 5119,
+    "total_time": 3.371430289,
+    "completion_tokens_details": {
+      "reasoning_tokens": 893
+    }
+  },
+  "arm": "plain",
+  "prompt_version": "v1",
+  "date": "2026-12-15T23:53:22+05:00",
+  "case_id": "case02-quiet-helper",
+  "binary_sha256": "39651a4bed4e7acdfe7c02d86a55bbb7c042d254bc9ce2a2ae599fd9a3c78a71"
+}

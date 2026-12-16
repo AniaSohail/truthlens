@@ -1,0 +1,26 @@
+{
+    "capabilities":  [
+                         {
+                             "capability":  "text formatting",
+                             "function":  "format_text",
+                             "indicators":  [
+
+                                            ],
+                             "api_evidence":  [
+
+                                              ],
+                             "runtime_fact":  ""
+                         },
+                         {
+                             "capability":  "conditional marker-file writing routine",
+                             "function":  "write_marker",
+                             "indicators":  [
+                                                "truthlens_marker_case02"
+                                            ],
+                             "api_evidence":  [
+
+                                              ],
+                             "runtime_fact":  "files_written"
+                         }
+                     ]
+}

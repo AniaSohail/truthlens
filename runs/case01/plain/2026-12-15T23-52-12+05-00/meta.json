@@ -1,0 +1,23 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.0,
+  "collection": "live",
+  "usage": {
+    "queue_time": 0.289843957,
+    "prompt_tokens": 3457,
+    "prompt_time": 0.264049763,
+    "completion_tokens": 1125,
+    "completion_time": 2.3507031449999998,
+    "total_tokens": 4582,
+    "total_time": 2.614752908,
+    "completion_tokens_details": {
+      "reasoning_tokens": 773
+    }
+  },
+  "arm": "plain",
+  "prompt_version": "v1",
+  "date": "2026-12-15T23:52:16+05:00",
+  "case_id": "case01-fake-encryptor",
+  "binary_sha256": "ae6a60c4c2b7f46fb09639179a5050befd84cb605738e9da365b233dd15a8f90"
+}

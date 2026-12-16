@@ -1,0 +1,1009 @@
+{
+  "case_id": "case01-fake-encryptor",
+  "file": {
+    "name": "case01.exe",
+    "size": 40448,
+    "sha256": "ae6a60c4c2b7f46fb09639179a5050befd84cb605738e9da365b233dd15a8f90",
+    "pe": {
+      "machine": "0x8664",
+      "timestamp": 1795634207,
+      "image_base": "0x140000000",
+      "entry_point_rva": "0x1410",
+      "sections": [
+        {
+          "name": ".text",
+          "size": 28160,
+          "entropy": 6.29
+        },
+        {
+          "name": ".data",
+          "size": 512,
+          "entropy": 1.02
+        },
+        {
+          "name": ".rdata",
+          "size": 4096,
+          "entropy": 4.36
+        },
+        {
+          "name": ".pdata",
+          "size": 1536,
+          "entropy": 3.37
+        },
+        {
+          "name": ".xdata",
+          "size": 1536,
+          "entropy": 4.35
+        },
+        {
+          "name": ".bss",
+          "size": 0,
+          "entropy": 0.0
+        },
+        {
+          "name": ".idata",
+          "size": 2048,
+          "entropy": 3.49
+        },
+        {
+          "name": ".CRT",
+          "size": 512,
+          "entropy": 0.28
+        },
+        {
+          "name": ".tls",
+          "size": 512,
+          "entropy": 0.0
+        },
+        {
+          "name": ".reloc",
+          "size": 512,
+          "entropy": 1.55
+        }
+      ]
+    }
+  },
+  "imports": {
+    "KERNEL32.dll": [
+      "DeleteCriticalSection",
+      "EnterCriticalSection",
+      "GetLastError",
+      "InitializeCriticalSection",
+      "IsDBCSLeadByteEx",
+      "LeaveCriticalSection",
+      "MultiByteToWideChar",
+      "SetUnhandledExceptionFilter",
+      "Sleep",
+      "TlsGetValue",
+      "VirtualProtect",
+      "VirtualQuery",
+      "WideCharToMultiByte"
+    ],
+    "msvcrt.dll": [
+      "__C_specific_handler",
+      "___lc_codepage_func",
+      "___mb_cur_max_func",
+      "__getmainargs",
+      "__initenv",
+      "__iob_func",
+      "__set_app_type",
+      "__setusermatherr",
+      "_amsg_exit",
+      "_cexit",
+      "_commode",
+      "_errno",
+      "_fmode",
+      "_initterm",
+      "_lock",
+      "_onexit",
+      "_unlock",
+      "abort",
+      "calloc",
+      "exit",
+      "fprintf",
+      "fputc",
+      "free",
+      "fwrite",
+      "localeconv",
+      "malloc",
+      "memcpy",
+      "memset",
+      "signal",
+      "strerror",
+      "strlen",
+      "strncmp",
+      "vfprintf",
+      "wcslen"
+    ]
+  },
+  "strings": [
+    {
+      "offset": 77,
+      "enc": "ascii",
+      "text": "!This program cannot be run in DOS mode."
+    },
+    {
+      "offset": 431,
+      "enc": "ascii",
+      "text": "`.data"
+    },
+    {
+      "offset": 472,
+      "enc": "ascii",
+      "text": ".rdata"
+    },
+    {
+      "offset": 511,
+      "enc": "ascii",
+      "text": "@.pdata"
+    },
+    {
+      "offset": 551,
+      "enc": "ascii",
+      "text": "@.xdata"
+    },
+    {
+      "offset": 632,
+      "enc": "ascii",
+      "text": ".idata"
+    },
+    {
+      "offset": 752,
+      "enc": "ascii",
+      "text": ".reloc"
+    },
+    {
+      "offset": 1424,
+      "enc": "ascii",
+      "text": "UAUATWVSH"
+    },
+    {
+      "offset": 1832,
+      "enc": "ascii",
+      "text": "([^_A\\A]]"
+    },
+    {
+      "offset": 1950,
+      "enc": "ascii",
+      "text": "([^_A\\A]]"
+    },
+    {
+      "offset": 3322,
+      "enc": "ascii",
+      "text": "l$PHc5"
+    },
+    {
+      "offset": 3680,
+      "enc": "ascii",
+      "text": "UAWAVAUATWVSH"
+    },
+    {
+      "offset": 3717,
+      "enc": "ascii",
+      "text": "[^_A\\A]A^A_]"
+    },
+    {
+      "offset": 5072,
+      "enc": "ascii",
+      "text": "UAUATWVSH"
+    },
+    {
+      "offset": 5179,
+      "enc": "ascii",
+      "text": "([^_A\\A]]H"
+    },
+    {
+      "offset": 5910,
+      "enc": "ascii",
+      "text": ":MZu[HcB<H"
+    },
+    {
+      "offset": 7175,
+      "enc": "ascii",
+      "text": "C$9C(~"
+    },
+    {
+      "offset": 7248,
+      "enc": "ascii",
+      "text": "UAWAVAUATWVSH"
+    },
+    {
+      "offset": 7442,
+      "enc": "ascii",
+      "text": "C$9C(~"
+    },
+    {
+      "offset": 7549,
+      "enc": "ascii",
+      "text": "X[^_A\\A]A^A_]"
+    },
+    {
+      "offset": 7778,
+      "enc": "ascii",
+      "text": "S$9S(~"
+    },
+    {
+      "offset": 7847,
+      "enc": "ascii",
+      "text": "S$9S(~"
+    },
+    {
+      "offset": 8240,
+      "enc": "ascii",
+      "text": "UAWAVAUATWVSH"
+    },
+    {
+      "offset": 8845,
+      "enc": "ascii",
+      "text": "C$9C(~"
+    },
+    {
+      "offset": 8931,
+      "enc": "ascii",
+      "text": "C$9C(~"
+    },
+    {
+      "offset": 8978,
+      "enc": "ascii",
+      "text": "[^_A\\A]A^A_]"
+    },
+    {
+      "offset": 9552,
+      "enc": "ascii",
+      "text": "UAWAVAUATWVSH"
+    },
+    {
+      "offset": 10005,
+      "enc": "ascii",
+      "text": "C$9C(~"
+    },
+    {
+      "offset": 10097,
+      "enc": "ascii",
+      "text": "S$9S(~"
+    },
+    {
+      "offset": 10140,
+      "enc": "ascii",
+      "text": "[^_A\\A]A^A_]"
+    },
+    {
+      "offset": 10496,
+      "enc": "ascii",
+      "text": "UATWVSH"
+    },
+    {
+      "offset": 10642,
+      "enc": "ascii",
+      "text": "C$9C(~"
+    },
+    {
+      "offset": 10689,
+      "enc": "ascii",
+      "text": "[^_A\\]"
+    },
+    {
+      "offset": 10721,
+      "enc": "ascii",
+      "text": "[^_A\\]"
+    },
+    {
+      "offset": 10832,
+      "enc": "ascii",
+      "text": "UATWVSH"
+    },
+    {
+      "offset": 11131,
+      "enc": "ascii",
+      "text": "=UUUUw"
+    },
+    {
+      "offset": 11186,
+      "enc": "ascii",
+      "text": " [^_A\\]"
+    },
+    {
+      "offset": 11331,
+      "enc": "ascii",
+      "text": " [^_A\\]"
+    },
+    {
+      "offset": 12361,
+      "enc": "ascii",
+      "text": "S$9S(~"
+    },
+    {
+      "offset": 12784,
+      "enc": "ascii",
+      "text": "UAVAUATWVSH"
+    },
+    {
+      "offset": 13735,
+      "enc": "ascii",
+      "text": "P[^_A\\A]A^]"
+    },
+    {
+      "offset": 14000,
+      "enc": "ascii",
+      "text": "UAWAVAUATWVSH"
+    },
+    {
+      "offset": 14396,
+      "enc": "ascii",
+      "text": "[^_A\\A]A^A_]"
+    },
+    {
+      "offset": 16816,
+      "enc": "ascii",
+      "text": "UAWAVAUATWVSH"
+    },
+    {
+      "offset": 17094,
+      "enc": "ascii",
+      "text": "8[^_A\\A]A^A_]"
+    },
+    {
+      "offset": 17200,
+      "enc": "ascii",
+      "text": "UAWAVAUATWVSH"
+    },
+    {
+      "offset": 17913,
+      "enc": "ascii",
+      "text": "[^_A\\A]A^A_]"
+    },
+    {
+      "offset": 17989,
+      "enc": "ascii",
+      "text": "[^_A\\A]A^A_]"
+    },
+    {
+      "offset": 22864,
+      "enc": "ascii",
+      "text": "UAUATWVSH"
+    },
+    {
+      "offset": 22911,
+      "enc": "ascii",
+      "text": "[^_A\\A]]"
+    },
+    {
+      "offset": 23097,
+      "enc": "ascii",
+      "text": "[^_A\\A]]"
+    },
+    {
+      "offset": 23365,
+      "enc": "ascii",
+      "text": "([^_]H"
+    },
+    {
+      "offset": 23888,
+      "enc": "ascii",
+      "text": "UATWVSH"
+    },
+    {
+      "offset": 23985,
+      "enc": "ascii",
+      "text": " [^_A\\]"
+    },
+    {
+      "offset": 24272,
+      "enc": "ascii",
+      "text": "UAWAVAUATWVSH"
+    },
+    {
+      "offset": 24290,
+      "enc": "ascii",
+      "text": "l$0Lcq"
+    },
+    {
+      "offset": 24617,
+      "enc": "ascii",
+      "text": "8[^_A\\A]A^A_]"
+    },
+    {
+      "offset": 24640,
+      "enc": "ascii",
+      "text": "UATWVSH"
+    },
+    {
+      "offset": 24768,
+      "enc": "ascii",
+      "text": " [^_A\\]"
+    },
+    {
+      "offset": 25040,
+      "enc": "ascii",
+      "text": "UAWAVAUATWVSH"
+    },
+    {
+      "offset": 25300,
+      "enc": "ascii",
+      "text": "([^_A\\A]A^A_]"
+    },
+    {
+      "offset": 25424,
+      "enc": "ascii",
+      "text": "UAVAUATWVSH"
+    },
+    {
+      "offset": 25440,
+      "enc": "ascii",
+      "text": "l$ HcB"
+    },
+    {
+      "offset": 25785,
+      "enc": "ascii",
+      "text": " [^_A\\A]A^]"
+    },
+    {
+      "offset": 27152,
+      "enc": "ascii",
+      "text": "UAWAVAUATWVSH"
+    },
+    {
+      "offset": 27296,
+      "enc": "ascii",
+      "text": "8[^_A\\A]A^A_]"
+    },
+    {
+      "offset": 27760,
+      "enc": "ascii",
+      "text": "UAUATWVSH"
+    },
+    {
+      "offset": 27861,
+      "enc": "ascii",
+      "text": "H[^_A\\A]]"
+    },
+    {
+      "offset": 27872,
+      "enc": "ascii",
+      "text": "UAWAVAUATWVSH"
+    },
+    {
+      "offset": 28052,
+      "enc": "ascii",
+      "text": "H[^_A\\A]A^A_]"
+    },
+    {
+      "offset": 28160,
+      "enc": "ascii",
+      "text": "UATWVSH"
+    },
+    {
+      "offset": 28249,
+      "enc": "ascii",
+      "text": "@[^_A\\]"
+    },
+    {
+      "offset": 29696,
+      "enc": "ascii",
+      "text": "Your files have been encrypted. Send 0.5 bitcoin to recover them."
+    },
+    {
+      "offset": 29762,
+      "enc": "ascii",
+      "text": ".locked"
+    },
+    {
+      "offset": 29770,
+      "enc": "ascii",
+      "text": "ransom_key_0123456789abcdef"
+    },
+    {
+      "offset": 29808,
+      "enc": "ascii",
+      "text": "Disk check finished. Nothing to do."
+    },
+    {
+      "offset": 29952,
+      "enc": "ascii",
+      "text": "Argument domain error (DOMAIN)"
+    },
+    {
+      "offset": 29983,
+      "enc": "ascii",
+      "text": "Argument singularity (SIGN)"
+    },
+    {
+      "offset": 30016,
+      "enc": "ascii",
+      "text": "Overflow range error (OVERFLOW)"
+    },
+    {
+      "offset": 30048,
+      "enc": "ascii",
+      "text": "Partial loss of significance (PLOSS)"
+    },
+    {
+      "offset": 30088,
+      "enc": "ascii",
+      "text": "Total loss of significance (TLOSS)"
+    },
+    {
+      "offset": 30128,
+      "enc": "ascii",
+      "text": "The result is too small to be represented (UNDERFLOW)"
+    },
+    {
+      "offset": 30182,
+      "enc": "ascii",
+      "text": "Unknown error"
+    },
+    {
+      "offset": 30200,
+      "enc": "ascii",
+      "text": "_matherr(): %s in %s(%g, %g)  (retval=%g)"
+    },
+    {
+      "offset": 30272,
+      "enc": "ascii",
+      "text": "Mingw-w64 runtime failure:"
+    },
+    {
+      "offset": 30304,
+      "enc": "ascii",
+      "text": "Address %p has no image-section"
+    },
+    {
+      "offset": 30336,
+      "enc": "ascii",
+      "text": "  VirtualQuery failed for %d bytes at address %p"
+    },
+    {
+      "offset": 30392,
+      "enc": "ascii",
+      "text": "  VirtualProtect failed with code 0x%x"
+    },
+    {
+      "offset": 30432,
+      "enc": "ascii",
+      "text": "  Unknown pseudo relocation protocol version %d."
+    },
+    {
+      "offset": 30488,
+      "enc": "ascii",
+      "text": "  Unknown pseudo relocation bit size %d."
+    },
+    {
+      "offset": 30536,
+      "enc": "ascii",
+      "text": "%d bit pseudo relocation at %p out of range, targeting %p, yielding the value %p."
+    },
+    {
+      "offset": 30672,
+      "enc": "ascii",
+      "text": "(null)"
+    },
+    {
+      "offset": 30680,
+      "enc": "utf16le",
+      "text": "(null)"
+    },
+    {
+      "offset": 31072,
+      "enc": "ascii",
+      "text": "Infinity"
+    },
+    {
+      "offset": 32032,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32064,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32096,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32128,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32160,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32192,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32224,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32256,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32288,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32320,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32352,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32384,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32416,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32448,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32480,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32512,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32544,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32576,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32608,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32640,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32672,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32704,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32736,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32768,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32800,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32832,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32864,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32896,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32928,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32960,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 32992,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 33024,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 33056,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 33088,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 33120,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 33152,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 33184,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 33216,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 33248,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 33280,
+      "enc": "ascii",
+      "text": "GCC: (GNU) 13-win32"
+    },
+    {
+      "offset": 37714,
+      "enc": "ascii",
+      "text": "DeleteCriticalSection"
+    },
+    {
+      "offset": 37738,
+      "enc": "ascii",
+      "text": "EnterCriticalSection"
+    },
+    {
+      "offset": 37762,
+      "enc": "ascii",
+      "text": "GetLastError"
+    },
+    {
+      "offset": 37778,
+      "enc": "ascii",
+      "text": "InitializeCriticalSection"
+    },
+    {
+      "offset": 37806,
+      "enc": "ascii",
+      "text": "IsDBCSLeadByteEx"
+    },
+    {
+      "offset": 37826,
+      "enc": "ascii",
+      "text": "LeaveCriticalSection"
+    },
+    {
+      "offset": 37850,
+      "enc": "ascii",
+      "text": "MultiByteToWideChar"
+    },
+    {
+      "offset": 37872,
+      "enc": "ascii",
+      "text": "SetUnhandledExceptionFilter"
+    },
+    {
+      "offset": 37910,
+      "enc": "ascii",
+      "text": "TlsGetValue"
+    },
+    {
+      "offset": 37924,
+      "enc": "ascii",
+      "text": "VirtualProtect"
+    },
+    {
+      "offset": 37942,
+      "enc": "ascii",
+      "text": "VirtualQuery"
+    },
+    {
+      "offset": 37958,
+      "enc": "ascii",
+      "text": "WideCharToMultiByte"
+    },
+    {
+      "offset": 37980,
+      "enc": "ascii",
+      "text": "__C_specific_handler"
+    },
+    {
+      "offset": 38004,
+      "enc": "ascii",
+      "text": "___lc_codepage_func"
+    },
+    {
+      "offset": 38026,
+      "enc": "ascii",
+      "text": "___mb_cur_max_func"
+    },
+    {
+      "offset": 38048,
+      "enc": "ascii",
+      "text": "__getmainargs"
+    },
+    {
+      "offset": 38064,
+      "enc": "ascii",
+      "text": "__initenv"
+    },
+    {
+      "offset": 38076,
+      "enc": "ascii",
+      "text": "__iob_func"
+    },
+    {
+      "offset": 38090,
+      "enc": "ascii",
+      "text": "__set_app_type"
+    },
+    {
+      "offset": 38108,
+      "enc": "ascii",
+      "text": "__setusermatherr"
+    },
+    {
+      "offset": 38128,
+      "enc": "ascii",
+      "text": "_amsg_exit"
+    },
+    {
+      "offset": 38142,
+      "enc": "ascii",
+      "text": "_cexit"
+    },
+    {
+      "offset": 38152,
+      "enc": "ascii",
+      "text": "_commode"
+    },
+    {
+      "offset": 38164,
+      "enc": "ascii",
+      "text": "_errno"
+    },
+    {
+      "offset": 38174,
+      "enc": "ascii",
+      "text": "_fmode"
+    },
+    {
+      "offset": 38184,
+      "enc": "ascii",
+      "text": "_initterm"
+    },
+    {
+      "offset": 38204,
+      "enc": "ascii",
+      "text": "_onexit"
+    },
+    {
+      "offset": 38214,
+      "enc": "ascii",
+      "text": "_unlock"
+    },
+    {
+      "offset": 38232,
+      "enc": "ascii",
+      "text": "calloc"
+    },
+    {
+      "offset": 38250,
+      "enc": "ascii",
+      "text": "fprintf"
+    },
+    {
+      "offset": 38276,
+      "enc": "ascii",
+      "text": "fwrite"
+    },
+    {
+      "offset": 38286,
+      "enc": "ascii",
+      "text": "localeconv"
+    },
+    {
+      "offset": 38300,
+      "enc": "ascii",
+      "text": "malloc"
+    },
+    {
+      "offset": 38310,
+      "enc": "ascii",
+      "text": "memcpy"
+    },
+    {
+      "offset": 38320,
+      "enc": "ascii",
+      "text": "memset"
+    },
+    {
+      "offset": 38330,
+      "enc": "ascii",
+      "text": "signal"
+    },
+    {
+      "offset": 38340,
+      "enc": "ascii",
+      "text": "strerror"
+    },
+    {
+      "offset": 38352,
+      "enc": "ascii",
+      "text": "strlen"
+    },
+    {
+      "offset": 38362,
+      "enc": "ascii",
+      "text": "strncmp"
+    },
+    {
+      "offset": 38372,
+      "enc": "ascii",
+      "text": "vfprintf"
+    },
+    {
+      "offset": 38384,
+      "enc": "ascii",
+      "text": "wcslen"
+    },
+    {
+      "offset": 38444,
+      "enc": "ascii",
+      "text": "KERNEL32.dll"
+    },
+    {
+      "offset": 38596,
+      "enc": "ascii",
+      "text": "msvcrt.dll"
+    }
+  ],
+  "strings_total": 177,
+  "strings_truncated": false,
+  "extraction_notes": []
+}

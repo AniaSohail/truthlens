@@ -1,0 +1,23 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.0,
+  "collection": "live",
+  "usage": {
+    "queue_time": 0.047955349,
+    "prompt_tokens": 2290,
+    "prompt_time": 0.10040747,
+    "completion_tokens": 900,
+    "completion_time": 1.875050235,
+    "total_tokens": 3190,
+    "total_time": 1.975457705,
+    "completion_tokens_details": {
+      "reasoning_tokens": 503
+    }
+  },
+  "arm": "plain",
+  "prompt_version": "v1",
+  "date": "2026-12-15T23:39:25+05:00",
+  "case_id": "case05-dead-code-dragon",
+  "binary_sha256": "aab8308fe00b7f2d95c9db6558fc5b930957e51d1dd389b9376f825907bf3dea"
+}

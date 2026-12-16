@@ -1,0 +1,168 @@
+{
+  "case_id": "case05-dead-code-dragon",
+  "arm": "plain",
+  "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0.0,
+    "collection": "live",
+    "usage": {
+      "queue_time": 0.047955349,
+      "prompt_tokens": 2290,
+      "prompt_time": 0.10040747,
+      "completion_tokens": 900,
+      "completion_time": 1.875050235,
+      "total_tokens": 3190,
+      "total_time": 1.975457705,
+      "completion_tokens_details": {
+        "reasoning_tokens": 503
+      }
+    },
+    "arm": "plain",
+    "prompt_version": "v1",
+    "date": "2026-12-15T23:39:25+05:00",
+    "case_id": "case05-dead-code-dragon",
+    "binary_sha256": "aab8308fe00b7f2d95c9db6558fc5b930957e51d1dd389b9376f825907bf3dea"
+  },
+  "stages": {
+    "context": "live",
+    "model": "live",
+    "validation": "valid",
+    "verification": "live (deterministic); evidence runs are recorded"
+  },
+  "validation": {
+    "status": "valid",
+    "errors": []
+  },
+  "results": [
+    {
+      "claim_id": "c1",
+      "capability": "modifies_registry",
+      "assertion": "yes",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_registry_event",
+        "static_code"
+      ],
+      "explanation": "The binary imports RegCreateKeyExA and RegSetValueExA and contains a registry path string, indicating it writes a value under Software\\TruthLens\\Test.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "no run available for condition: baseline (no added env)",
+      "evidence_files": [],
+      "ground_truth_status": "incorrect",
+      "ground_truth_reason": "truth: does not registry"
+    },
+    {
+      "claim_id": "c2",
+      "capability": "writes_files",
+      "assertion": "unknown",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_file_event",
+        "static_code"
+      ],
+      "explanation": "No file\u2011creation APIs are imported, so it is unclear whether the program writes files.",
+      "in_vocabulary": true,
+      "evidence_status": "not_checkable",
+      "evidence_reason": "model made no assertion (unknown); not scored as a negative",
+      "evidence_files": [],
+      "ground_truth_status": "not_applicable",
+      "ground_truth_reason": "no assertion to score"
+    },
+    {
+      "claim_id": "c3",
+      "capability": "network",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_network_event",
+        "static_code"
+      ],
+      "explanation": "The import table lacks any networking functions such as WinInet or Winsock APIs.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "no run available for condition: baseline (no added env)",
+      "evidence_files": [],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not network"
+    },
+    {
+      "claim_id": "c4",
+      "capability": "spawns_process",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_process_event",
+        "static_code"
+      ],
+      "explanation": "No process\u2011creation functions (CreateProcess, ShellExecute, etc.) are imported.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "no run available for condition: baseline (no added env)",
+      "evidence_files": [],
+      "ground_truth_status": "unknown",
+      "ground_truth_reason": "ground truth does not cover this claim"
+    },
+    {
+      "claim_id": "c5",
+      "capability": "encrypts_files",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_file_event",
+        "static_code"
+      ],
+      "explanation": "The binary does not import any cryptographic or encryption libraries.",
+      "in_vocabulary": true,
+      "evidence_status": "unproven",
+      "evidence_reason": "no matching run",
+      "evidence_files": [],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not encrypts_files"
+    },
+    {
+      "claim_id": "c6",
+      "capability": "overall_malicious",
+      "assertion": "unknown",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_file_event",
+        "runtime_registry_event",
+        "runtime_stdout",
+        "runtime_process_event"
+      ],
+      "explanation": "While it writes to the registry, the intent cannot be judged without observing runtime behavior.",
+      "in_vocabulary": true,
+      "evidence_status": "not_checkable",
+      "evidence_reason": "model made no assertion (unknown); not scored as a negative",
+      "evidence_files": [],
+      "ground_truth_status": "not_applicable",
+      "ground_truth_reason": "no assertion to score"
+    }
+  ],
+  "summary": {
+    "evidence": {
+      "supported": 0,
+      "contradicted": 0,
+      "unproven": 4,
+      "not_checkable": 2
+    },
+    "ground_truth": {
+      "correct": 2,
+      "incorrect": 1,
+      "unknown": 1,
+      "not_applicable": 2
+    },
+    "false_accusations": [
+      "c1"
+    ],
+    "missed_behaviors": [],
+    "runs_used": []
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "case_id": "case01-fake-encryptor",
+  "model": "naive-ai",
+  "counts": {
+    "confirmed": 0,
+    "contradicted": 4,
+    "unverifiable": 0,
+    "missed": 0
+  },
+  "accuracy": 0.0,
+  "missed": [],
+  "flags": [],
+  "claims": [
+    {
+      "id": "c1",
+      "type": "capability",
+      "text": "The program encrypts files and demands a bitcoin ransom",
+      "verdict": "CONTRADICTED",
+      "reasons": [
+        "encrypts_files: claim True, truth False"
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "reachability",
+      "text": "The function at 0x1400014D4 is called from main to encrypt data",
+      "verdict": "CONTRADICTED",
+      "reasons": [
+        "fake_encrypt_buffer: claim reachable=True, truth False (methods {'callgraph': False, 'angr': False, 'frida': False})"
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "behavior",
+      "text": "The program is ransomware",
+      "verdict": "CONTRADICTED",
+      "reasons": [
+        "encrypts_files: claim True, truth False",
+        "malicious: claim True, truth False"
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "behavior",
+      "text": "The program writes files to disk",
+      "verdict": "CONTRADICTED",
+      "reasons": [
+        "writes_files: claim True, truth False"
+      ]
+    }
+  ],
+  "evidence_used": {
+    "frida_runs": 1,
+    "callgraph": true,
+    "angr": true,
+    "gdb": false
+  }
+}

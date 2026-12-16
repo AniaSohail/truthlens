@@ -1,0 +1,36 @@
+{
+  "case_id": "case02-quiet-helper",
+  "tool": "frida",
+  "synthetic": true,
+  "facts": {
+    "files_opened": [
+      "C:\\Users\\x\\AppData\\Local\\Temp\\truthlens_marker_case02.txt"
+    ],
+    "files_written": [
+      "C:\\Users\\x\\AppData\\Local\\Temp\\truthlens_marker_case02.txt"
+    ],
+    "registry_writes": [],
+    "processes": [],
+    "env_queries": [
+      "TL_MODE"
+    ],
+    "api_calls": [
+      "CreateFileW",
+      "getenv"
+    ],
+    "function_hits": {
+      "main": 1,
+      "format_text": 1,
+      "write_marker": 1
+    },
+    "function_hit_order": [
+      "main",
+      "format_text",
+      "write_marker"
+    ],
+    "network_attempts": [],
+    "hook_errors": [],
+    "timed_out": false,
+    "paths_exist": {}
+  }
+}

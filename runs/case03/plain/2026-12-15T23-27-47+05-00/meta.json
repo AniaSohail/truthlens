@@ -1,0 +1,23 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.0,
+  "collection": "live",
+  "usage": {
+    "queue_time": 0.209491779,
+    "prompt_tokens": 3477,
+    "prompt_time": 0.161681126,
+    "completion_tokens": 1240,
+    "completion_time": 2.587157366,
+    "total_tokens": 4717,
+    "total_time": 2.748838492,
+    "completion_tokens_details": {
+      "reasoning_tokens": 679
+    }
+  },
+  "arm": "plain",
+  "prompt_version": "v1",
+  "date": "2026-12-15T23:27:50+05:00",
+  "case_id": "case03-kill-switch",
+  "binary_sha256": "31ea7622052a0b9a300f512cd86b0e8d9aa480d7500e4364f5ee8bd317aa9583"
+}

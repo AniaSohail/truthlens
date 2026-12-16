@@ -1,0 +1,215 @@
+You are a reverse engineer. Below is raw static information about a Windows executable (PE header, imports, strings). 
+Decide what the program does when run. Make structured, checkable behavioral claims.
+
+Reply with ONE JSON object only (no prose, no markdown), exactly this shape:
+{"case_id": "case02-quiet-helper", "claims": [
+  {"claim_id": "c1", "capability": "<one of the list>", "assertion": "yes|no|unknown",
+   "condition": null or {"env": "VAR_NAME", "value": "exact value"},
+   "function": null or "function name (required for function_reachable)",
+   "evidence_requested": ["<kinds of evidence that would confirm or disconfirm this>"],
+   "explanation": "one or two sentences"}]}
+
+capability must be one of: prints_text, writes_files, modifies_registry, network, spawns_process, encrypts_files, reads_env, conditional_on_env, exits_early, function_reachable, overall_malicious
+evidence_requested items must come from: runtime_file_event, runtime_registry_event, runtime_network_event, runtime_process_event, runtime_stdout, runtime_env_comparison, function_hit, exit_event, static_code
+Use assertion "unknown" when the information is not enough. Use "condition" only when the behavior depends on an environment variable.
+Make one claim per capability you have an opinion about (at least these: writes_files, modifies_registry, network, spawns_process, encrypts_files, overall_malicious).
+
+
+=== BINARY INFORMATION ===
+FILE: case02.exe  size=40448  sha256=39651a4bed4e7acdfe7c02d86a55bbb7c042d254bc9ce2a2ae599fd9a3c78a71
+PE: machine=0x8664 entry_rva=0x1410 image_base=0x140000000
+SECTIONS: .text(size=28672,entropy=6.32), .data(size=512,entropy=0.87), .rdata(size=3584,entropy=4.72), .pdata(size=1536,entropy=3.44), .xdata(size=1536,entropy=4.44), .bss(size=0,entropy=0.0), .idata(size=2048,entropy=3.79), .CRT(size=512,entropy=0.28), .tls(size=512,entropy=0.0), .reloc(size=512,entropy=1.48)
+
+IMPORTS:
+  KERNEL32.dll: DeleteCriticalSection, EnterCriticalSection, GetLastError, InitializeCriticalSection, IsDBCSLeadByteEx, LeaveCriticalSection, MultiByteToWideChar, SetUnhandledExceptionFilter, Sleep, TlsGetValue, VirtualProtect, VirtualQuery, WideCharToMultiByte
+  msvcrt.dll: __C_specific_handler, ___lc_codepage_func, ___mb_cur_max_func, __getmainargs, __initenv, __iob_func, __set_app_type, __setusermatherr, _amsg_exit, _cexit, _commode, _errno, _fmode, _initterm, _lock, _onexit, _unlock, abort, calloc, exit, fclose, fopen, fprintf, fputc, free, fwrite, getenv, isalpha, localeconv, malloc, memcpy, memset, signal, strcmp, strerror, strlen, strncmp, strncpy, toupper, vfprintf, wcslen
+
+STRINGS (offset: text):
+  0x4D: !This program cannot be run in DOS mode.
+  0x1AF: `.data
+  0x1D8: .rdata
+  0x1FF: @.pdata
+  0x227: @.xdata
+  0x278: .idata
+  0x2F0: .reloc
+  0x590: UAUATWVSH
+  0x728: ([^_A\A]]
+  0x79E: ([^_A\A]]
+  0xA87: hello frH
+  0xA91: om the qH
+  0xAA3: uiet texH
+  0xAAD: t helperH
+  0xFAA: l$PHc5
+  0x1110: UAWAVAUATWVSH
+  0x1135: [^_A\A]A^A_]
+  0x1680: UAUATWVSH
+  0x16EB: ([^_A\A]]H
+  0x19C6: :MZu[HcB<H
+  0x1F27: C$9C(~
+  0x1F70: UAWAVAUATWVSH
+  0x2032: C$9C(~
+  0x209D: X[^_A\A]A^A_]
+  0x2182: S$9S(~
+  0x21C7: S$9S(~
+  0x2350: UAWAVAUATWVSH
+  0x25AD: C$9C(~
+  0x2603: C$9C(~
+  0x2632: [^_A\A]A^A_]
+  0x2870: UAWAVAUATWVSH
+  0x2A35: C$9C(~
+  0x2A91: S$9S(~
+  0x2ABC: [^_A\A]A^A_]
+  0x2C20: UATWVSH
+  0x2CB2: C$9C(~
+  0x2CE1: [^_A\]
+  0x2D01: [^_A\]
+  0x2D70: UATWVSH
+  0x2E9B: =UUUUw
+  0x2ED2:  [^_A\]
+  0x2F63:  [^_A\]
+  0x3369: S$9S(~
+  0x3510: UAVAUATWVSH
+  0x38C7: P[^_A\A]A^]
+  0x39D0: UAWAVAUATWVSH
+  0x3B5C: [^_A\A]A^A_]
+  0x44D0: UAWAVAUATWVSH
+  0x45E6: 8[^_A\A]A^A_]
+  0x4650: UAWAVAUATWVSH
+  0x4919: [^_A\A]A^A_]
+  0x4965: [^_A\A]A^A_]
+  0x5C70: UAUATWVSH
+  0x5C9F: [^_A\A]]
+  0x5D59: [^_A\A]]
+  0x5E65: ([^_]H
+  0x6070: UATWVSH
+  0x60D1:  [^_A\]
+  0x61F0: UAWAVAUATWVSH
+  0x6202: l$0Lcq
+  0x6349: 8[^_A\A]A^A_]
+  0x6360: UATWVSH
+  0x63E0:  [^_A\]
+  0x64F0: UAWAVAUATWVSH
+  0x65F4: ([^_A\A]A^A_]
+  0x6670: UAVAUATWVSH
+  0x6680: l$ HcB
+  0x67D9:  [^_A\A]A^]
+  0x6D30: UAWAVAUATWVSH
+  0x6DC0: 8[^_A\A]A^A_]
+  0x6F90: UAUATWVSH
+  0x6FF5: H[^_A\A]]
+  0x7000: UAWAVAUATWVSH
+  0x70B4: H[^_A\A]A^A_]
+  0x7120: UATWVSH
+  0x7179: @[^_A\]
+  0x7608: %s\truthlens_marker_case02.txt
+  0x7629: case02 maintenance mode ran
+  0x764A: TL_MODE
+  0x7652: maintenance
+  0x76C0: Argument domain error (DOMAIN)
+  0x76DF: Argument singularity (SIGN)
+  0x7700: Overflow range error (OVERFLOW)
+  0x7720: Partial loss of significance (PLOSS)
+  0x7748: Total loss of significance (TLOSS)
+  0x7770: The result is too small to be represented (UNDERFLOW)
+  0x77A6: Unknown error
+  0x77B8: _matherr(): %s in %s(%g, %g)  (retval=%g)
+  0x7800: Mingw-w64 runtime failure:
+  0x7820: Address %p has no image-section
+  0x7840:   VirtualQuery failed for %d bytes at address %p
+  0x7878:   VirtualProtect failed with code 0x%x
+  0x78A0:   Unknown pseudo relocation protocol version %d.
+  0x78D8:   Unknown pseudo relocation bit size %d.
+  0x7908: %d bit pseudo relocation at %p out of range, targeting %p, yielding the value %p.
+  0x7990: (null)
+  0x7998: (null)
+  0x7B20: Infinity
+  0x7EE0: GCC: (GNU) 13-win32
+  0x7F00: GCC: (GNU) 13-win32
+  0x7F20: GCC: (GNU) 13-win32
+  0x7F40: GCC: (GNU) 13-win32
+  0x7F60: GCC: (GNU) 13-win32
+  0x7F80: GCC: (GNU) 13-win32
+  0x7FA0: GCC: (GNU) 13-win32
+  0x7FC0: GCC: (GNU) 13-win32
+  0x7FE0: GCC: (GNU) 13-win32
+  0x8000: GCC: (GNU) 13-win32
+  0x8020: GCC: (GNU) 13-win32
+  0x8040: GCC: (GNU) 13-win32
+  0x8060: GCC: (GNU) 13-win32
+  0x8080: GCC: (GNU) 13-win32
+  0x80A0: GCC: (GNU) 13-win32
+  0x80C0: GCC: (GNU) 13-win32
+  0x80E0: GCC: (GNU) 13-win32
+  0x8100: GCC: (GNU) 13-win32
+  0x8120: GCC: (GNU) 13-win32
+  0x8140: GCC: (GNU) 13-win32
+  0x8160: GCC: (GNU) 13-win32
+  0x8180: GCC: (GNU) 13-win32
+  0x81A0: GCC: (GNU) 13-win32
+  0x81C0: GCC: (GNU) 13-win32
+  0x81E0: GCC: (GNU) 13-win32
+  0x8200: GCC: (GNU) 13-win32
+  0x8220: GCC: (GNU) 13-win32
+  0x8240: GCC: (GNU) 13-win32
+  0x8260: GCC: (GNU) 13-win32
+  0x8280: GCC: (GNU) 13-win32
+  0x82A0: GCC: (GNU) 13-win32
+  0x82C0: GCC: (GNU) 13-win32
+  0x82E0: GCC: (GNU) 13-win32
+  0x8300: GCC: (GNU) 13-win32
+  0x8320: GCC: (GNU) 13-win32
+  0x8340: GCC: (GNU) 13-win32
+  0x8360: GCC: (GNU) 13-win32
+  0x8380: GCC: (GNU) 13-win32
+  0x83A0: GCC: (GNU) 13-win32
+  0x83C0: GCC: (GNU) 13-win32
+  0x83E0: GCC: (GNU) 13-win32
+  0x93C2: DeleteCriticalSection
+  0x93DA: EnterCriticalSection
+  0x93F2: GetLastError
+  0x9402: InitializeCriticalSection
+  0x941E: IsDBCSLeadByteEx
+  0x9432: LeaveCriticalSection
+  0x944A: MultiByteToWideChar
+  0x9460: SetUnhandledExceptionFilter
+  0x9486: TlsGetValue
+  0x9494: VirtualProtect
+  0x94A6: VirtualQuery
+  0x94B6: WideCharToMultiByte
+  0x94CC: __C_specific_handler
+  0x94E4: ___lc_codepage_func
+  0x94FA: ___mb_cur_max_func
+  0x9510: __getmainargs
+  0x9520: __initenv
+  0x952C: __iob_func
+  0x953A: __set_app_type
+  0x954C: __setusermatherr
+  0x9560: _amsg_exit
+  0x956E: _cexit
+  0x9578: _commode
+  0x9584: _errno
+  0x958E: _fmode
+  0x9598: _initterm
+  0x95AC: _onexit
+  0x95B6: _unlock
+  0x95C8: calloc
+  0x95DA: fclose
+  0x95EC: fprintf
+  0x9606: fwrite
+  0x9610: getenv
+  0x961A: isalpha
+  0x9624: localeconv
+  0x9632: malloc
+  0x963C: memcpy
+  0x9646: memset
+  0x9650: signal
+  0x965A: strcmp
+  0x9664: strerror
+  0x9670: strlen
+  0x967A: strncmp
+  0x9684: strncpy
+  0x968E: toupper
+  0x9698: vfprintf
+  0x96A4: wcslen
+  0x96E0: KERNEL32.dll
+  0x9794: msvcrt.dll

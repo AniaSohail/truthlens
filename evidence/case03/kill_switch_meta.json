@@ -1,0 +1,13 @@
+{
+  "binary": "case03.exe",
+  "sha256": "31ea7622052a0b9a300f512cd86b0e8d9aa480d7500e4364f5ee8bd317aa9583",
+  "condition": "kill_switch",
+  "flag_present_before": true,
+  "marker_present_before": false,
+  "frida_version": "17.31.0",
+  "start": "2026-12-12T18:25:32.084890",
+  "end": "2026-12-12T18:25:34.891714",
+  "flag_present_after": true,
+  "marker_present_after": false,
+  "script_errors": []
+}

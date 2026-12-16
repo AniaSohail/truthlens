@@ -1,0 +1,14 @@
+﻿{
+  "job_id": "case04-runtime-001",
+  "case_id": "case04-polite-liar",
+  "binary": "bins/case04.exe",
+  "args": [],
+  "env": {},
+  "env_unset": [],
+  "pre_create_files": [],
+  "pre_delete_files": [],
+  "expect_paths": [],
+  "timeout": 30,
+  "hook_addresses": {},
+  "output_name": "frida-runtime.json"
+}

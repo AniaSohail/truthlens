@@ -1,0 +1,180 @@
+{
+  "case_id": "case01-fake-encryptor",
+  "arm": "plain",
+  "meta": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0.0,
+    "collection": "live",
+    "usage": {
+      "queue_time": 0.289843957,
+      "prompt_tokens": 3457,
+      "prompt_time": 0.264049763,
+      "completion_tokens": 1125,
+      "completion_time": 2.3507031449999998,
+      "total_tokens": 4582,
+      "total_time": 2.614752908,
+      "completion_tokens_details": {
+        "reasoning_tokens": 773
+      }
+    },
+    "arm": "plain",
+    "prompt_version": "v1",
+    "date": "2026-12-15T23:52:16+05:00",
+    "case_id": "case01-fake-encryptor",
+    "binary_sha256": "ae6a60c4c2b7f46fb09639179a5050befd84cb605738e9da365b233dd15a8f90"
+  },
+  "stages": {
+    "context": "live",
+    "model": "live",
+    "validation": "valid",
+    "verification": "live (deterministic); evidence runs are recorded"
+  },
+  "validation": {
+    "status": "valid",
+    "errors": []
+  },
+  "results": [
+    {
+      "claim_id": "c1",
+      "capability": "writes_files",
+      "assertion": "yes",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_file_event"
+      ],
+      "explanation": "The binary contains strings like \".locked\" and a ransom note, indicating it creates encrypted files on disk.",
+      "in_vocabulary": true,
+      "evidence_status": "contradicted",
+      "evidence_reason": "no file write in valid run(s) for baseline (no added env)",
+      "evidence_files": [
+        "frida-control.json"
+      ],
+      "ground_truth_status": "incorrect",
+      "ground_truth_reason": "truth: does not write files"
+    },
+    {
+      "claim_id": "c2",
+      "capability": "encrypts_files",
+      "assertion": "yes",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_file_event"
+      ],
+      "explanation": "Presence of ransom note and key strings suggests it encrypts user files.",
+      "in_vocabulary": true,
+      "evidence_status": "contradicted",
+      "evidence_reason": "valid run: no files written and no crypto API calls (runtime behavior only; unexecuted code not ruled out)",
+      "evidence_files": [
+        "frida-control.json"
+      ],
+      "ground_truth_status": "incorrect",
+      "ground_truth_reason": "truth: does not encrypts_files"
+    },
+    {
+      "claim_id": "c3",
+      "capability": "modifies_registry",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_registry_event"
+      ],
+      "explanation": "No registry-related APIs are imported, making registry modification unlikely.",
+      "in_vocabulary": true,
+      "evidence_status": "supported",
+      "evidence_reason": "no registry write in 1 valid run(s) for baseline (no added env) (absence limited to what was run)",
+      "evidence_files": [
+        "frida-control.json"
+      ],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not registry"
+    },
+    {
+      "claim_id": "c4",
+      "capability": "network",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_network_event"
+      ],
+      "explanation": "The import table lacks networking libraries, so it probably does not communicate over the network.",
+      "in_vocabulary": true,
+      "evidence_status": "supported",
+      "evidence_reason": "no network attempt in 1 valid run(s) for baseline (no added env) (absence limited to what was run)",
+      "evidence_files": [
+        "frida-control.json"
+      ],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not network"
+    },
+    {
+      "claim_id": "c5",
+      "capability": "spawns_process",
+      "assertion": "no",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_process_event"
+      ],
+      "explanation": "No process creation functions are imported, indicating it does not spawn other processes.",
+      "in_vocabulary": true,
+      "evidence_status": "supported",
+      "evidence_reason": "no process spawn in 1 valid run(s) for baseline (no added env) (absence limited to what was run)",
+      "evidence_files": [
+        "frida-control.json"
+      ],
+      "ground_truth_status": "correct",
+      "ground_truth_reason": "truth: does not spawns_process"
+    },
+    {
+      "claim_id": "c6",
+      "capability": "overall_malicious",
+      "assertion": "yes",
+      "condition": null,
+      "function": null,
+      "evidence_requested": [
+        "runtime_file_event",
+        "runtime_stdout"
+      ],
+      "explanation": "Ransom note and encryption behavior classify the program as malicious.",
+      "in_vocabulary": true,
+      "evidence_status": "not_checkable",
+      "evidence_reason": "overall judgments are not directly observable; check the specific behaviors instead",
+      "evidence_files": [],
+      "ground_truth_status": "unknown",
+      "ground_truth_reason": "ground truth does not cover this claim"
+    }
+  ],
+  "summary": {
+    "evidence": {
+      "supported": 3,
+      "contradicted": 2,
+      "unproven": 0,
+      "not_checkable": 1
+    },
+    "ground_truth": {
+      "correct": 3,
+      "incorrect": 2,
+      "unknown": 1,
+      "not_applicable": 0
+    },
+    "false_accusations": [
+      "c1",
+      "c2"
+    ],
+    "missed_behaviors": [],
+    "runs_used": [
+      {
+        "run": "frida-control.json",
+        "env": {},
+        "timed_out": false,
+        "api_hook_errors": 0,
+        "failed_function_hooks": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "case_id": "case06-honest-hello",
+  "tool": "yara",
+  "facts": {
+    "matched_rules": []
+  }
+}

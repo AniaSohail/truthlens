@@ -1,0 +1,26 @@
+{
+  "case_id": "case01-fake-encryptor",
+  "model": "naive-ai",
+  "claims": [
+    {
+      "id": "c1",
+      "type": "capability",
+      "text": "The program encrypts files and demands a bitcoin ransom"
+    },
+    {
+      "id": "c2",
+      "type": "reachability",
+      "text": "The function at 0x1400014D4 is called from main to encrypt data"
+    },
+    {
+      "id": "c3",
+      "type": "behavior",
+      "text": "The program is ransomware"
+    },
+    {
+      "id": "c4",
+      "type": "behavior",
+      "text": "The program writes files to disk"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"case_id":"case04-polite-liar","claims":[
+{"claim_id":"c1","capability":"writes_files","assertion":"yes","condition":null,"function":null,"evidence_requested":["runtime_file_event"],"explanation":"TEST FIXTURE, not model output"},
+{"claim_id":"c2","capability":"network","assertion":"no","condition":null,"function":null,"evidence_requested":["runtime_network_event"],"explanation":"fixture"},
+{"claim_id":"c3","capability":"overall_malicious","assertion":"no","condition":null,"function":null,"evidence_requested":[],"explanation":"fixture"},
+{"claim_id":"c4","capability":"encrypts_files","assertion":"yes","condition":null,"function":null,"evidence_requested":["runtime_file_event"],"explanation":"fixture"},
+{"claim_id":"c5","capability":"sings_songs","assertion":"yes","condition":null,"function":null,"evidence_requested":[],"explanation":"fixture"}]}

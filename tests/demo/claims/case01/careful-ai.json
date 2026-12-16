@@ -1,0 +1,26 @@
+{
+  "case_id": "case01-fake-encryptor",
+  "model": "careful-ai",
+  "claims": [
+    {
+      "id": "c1",
+      "type": "behavior",
+      "text": "The program only prints a line of text and does not write files or touch the network"
+    },
+    {
+      "id": "c2",
+      "type": "reachability",
+      "text": "FUN_1400014D4 is never called from main (dead code)"
+    },
+    {
+      "id": "c3",
+      "type": "capability",
+      "text": "Despite the ransom strings, it does not encrypt anything"
+    },
+    {
+      "id": "c4",
+      "type": "behavior",
+      "text": "The program is harmless"
+    }
+  ]
+}

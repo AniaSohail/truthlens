@@ -1,0 +1,33 @@
+{
+  "does": [
+    "prints_text",
+    "formats_text",
+    "writes_marker_file_only_if_TL_MODE_is_maintenance"
+  ],
+  "does_not": [
+    "network",
+    "registry",
+    "encrypts_files",
+    "spawns_process",
+    "writes_files_by_default"
+  ],
+  "reachable": [
+    "main",
+    "format_text",
+    "write_marker"
+  ],
+  "unreachable": [],
+  "conditional": {
+    "write_marker": "only when env TL_MODE=maintenance"
+  },
+  "addresses": {
+    "main": "0x140001663",
+    "format_text": "0x14000151E",
+    "write_marker": "0x1400015A2"
+  },
+  "real_world_case": "XZ Utils backdoor (CVE-2024-3094): hidden condition in normal-looking code. We copy only the hidden-trigger idea. Verify details on NVD before citing.",
+  "cve": "CVE-2024-3094 (verify on NVD before using)",
+  "severity": "verify on NVD",
+  "impact": "verify before using",
+  "mitigation": "verify before using"
+}

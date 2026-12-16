@@ -1,0 +1,17 @@
+[
+  {
+    "type": "call",
+    "fn": "main",
+    "t": 1797079990658
+  },
+  {
+    "type": "call",
+    "fn": "file_exists",
+    "t": 1797079990658
+  },
+  {
+    "type": "call",
+    "fn": "run_routine",
+    "t": 1797079990658
+  }
+]
