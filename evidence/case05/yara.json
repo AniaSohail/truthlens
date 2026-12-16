@@ -1,0 +1,7 @@
+{
+  "case_id": "case05-dead-code-dragon",
+  "tool": "yara",
+  "facts": {
+    "matched_rules": []
+  }
+}

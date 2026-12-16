@@ -1,0 +1,35 @@
+┌─────────────┬────────────────────────────────────────────────────────────────────────────────────┐
+│ md5         │ c15d9199595213c2281ab6ca598241a1                                                   │
+│ sha1        │ f9a5dacb11643137c04797d36f5fa788d74e25a4                                           │
+│ sha256      │ ae6a60c4c2b7f46fb09639179a5050befd84cb605738e9da365b233dd15a8f90                   │
+│ analysis    │ static                                                                             │
+│ os          │ windows                                                                            │
+│ format      │ pe                                                                                 │
+│ arch        │ amd64                                                                              │
+│ path        │ /home/kali/Desktop/truthlens/bins/case01.exe                                       │
+└─────────────┴────────────────────────────────────────────────────────────────────────────────────┘
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ATT&CK Tactic                                 ┃ ATT&CK Technique                                 ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ EXECUTION                                     │ Shared Modules [T1129]                           │
+└───────────────────────────────────────────────┴──────────────────────────────────────────────────┘
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ MBC Objective                ┃ MBC Behavior                                                      ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ DISCOVERY                    │ Code Discovery::Enumerate PE Sections [B0046.001]                 │
+│ FILE SYSTEM                  │ Writes File [C0052]                                               │
+│ MEMORY                       │ Allocate Memory [C0007]                                           │
+│ PROCESS                      │ Terminate Process [C0018]                                         │
+└──────────────────────────────┴───────────────────────────────────────────────────────────────────┘
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Capability                                            ┃ Namespace                                ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ contain a thread local storage (.tls) section         │ executable/pe/section/tls                │
+│ write file on Windows                                 │ host-interaction/file-system/write       │
+│ get thread local storage value                        │ host-interaction/process                 │
+│ allocate or change RWX memory                         │ host-interaction/process/inject          │
+│ terminate process                                     │ host-interaction/process/terminate       │
+│ enumerate PE sections (4 matches)                     │ load-code/pe                             │
+│ parse PE header (9 matches)                           │ load-code/pe                             │
+└───────────────────────────────────────────────────────┴──────────────────────────────────────────┘
+

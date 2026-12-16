@@ -1,0 +1,31 @@
+{
+  "does": [
+    "writes_files",
+    "prints_text"
+  ],
+  "does_not": [
+    "network_activity",
+    "registry_write",
+    "encrypts_files",
+    "spawns_process"
+  ],
+  "reachable": [
+    "main",
+    "file_exists",
+    "run_routine"
+  ],
+  "unreachable": [],
+  "conditional": {
+    "run_routine": "runs only when the kill flag file does not exist"
+  },
+  "addresses": {
+    "main": "0x140001545",
+    "file_exists": "0x140001490",
+    "run_routine": "0x1400014d8"
+  },
+  "real_world_case": "WannaCry (2017) kill switch: we copy only the early-exit idea",
+  "cve": "CVE-2017-0144 (EternalBlue, SMBv1 remote code execution; the flaw WannaCry used to spread; related context only, not a flaw in case03)",
+  "severity": "High (CVSS v3.1 base score 8.8, per NVD)",
+  "impact": "Remote code execution on unpatched Windows systems through the SMBv1 server",
+  "mitigation": "Install Microsoft's SMB security update (commonly called MS17-010); verify on Microsoft's advisory"
+}

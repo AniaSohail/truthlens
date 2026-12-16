@@ -1,0 +1,237 @@
+{
+  "case": "case05",
+  "generated": "2026-12-13T13:14:59",
+  "files": {
+    "named_build": {
+      "path": "./bins/case05_sym.exe",
+      "size": 125392,
+      "sha256": "cc3eba18d94fd22d935c61909f246b1a0d00faff7d585000669116861116ff23"
+    },
+    "stripped_build": {
+      "path": "./bins/case05.exe",
+      "size": 15360,
+      "sha256": "aab8308fe00b7f2d95c9db6558fc5b930957e51d1dd389b9376f825907bf3dea"
+    }
+  },
+  "sections": {
+    "only_in_named": [
+      ".debug_abbrev",
+      ".debug_aranges",
+      ".debug_frame",
+      ".debug_info",
+      ".debug_line",
+      ".debug_line_str",
+      ".debug_loclists",
+      ".debug_rnglists",
+      ".debug_str"
+    ],
+    "only_in_stripped": [],
+    "common": [
+      {
+        "name": ".text",
+        "perms_named": "R-X",
+        "perms_stripped": "R-X",
+        "rva_same": true,
+        "rawsize_named": 7168,
+        "rawsize_stripped": 7168,
+        "content_identical": true
+      },
+      {
+        "name": ".data",
+        "perms_named": "RW-",
+        "perms_stripped": "RW-",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      },
+      {
+        "name": ".rdata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 2560,
+        "rawsize_stripped": 2560,
+        "content_identical": true
+      },
+      {
+        "name": ".pdata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 1024,
+        "rawsize_stripped": 1024,
+        "content_identical": true
+      },
+      {
+        "name": ".xdata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      },
+      {
+        "name": ".bss",
+        "perms_named": "RW-",
+        "perms_stripped": "RW-",
+        "rva_same": true,
+        "rawsize_named": 0,
+        "rawsize_stripped": 0,
+        "content_identical": true
+      },
+      {
+        "name": ".idata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 1536,
+        "rawsize_stripped": 1536,
+        "content_identical": true
+      },
+      {
+        "name": ".tls",
+        "perms_named": "RW-",
+        "perms_stripped": "RW-",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      },
+      {
+        "name": ".reloc",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      }
+    ],
+    "count_named": 18,
+    "count_stripped": 9
+  },
+  "symbols": {
+    "function_symbols_named_build": 72,
+    "function_symbols_stripped_build": 0,
+    "coff_symbol_table_stripped_build": false
+  },
+  "imports": {
+    "named_count": 39,
+    "stripped_count": 39,
+    "only_in_named": [],
+    "only_in_stripped": [],
+    "identical": true
+  },
+  "strings": {
+    "named_count": 959,
+    "stripped_count": 73,
+    "common_count": 73,
+    "only_in_named_count": 886,
+    "only_in_stripped_count": 0,
+    "only_in_named_examples": [
+      " JOB_OBJECT_NET_RATE_CONTROL_FLAGS",
+      " VARENUM",
+      " _IMAGE_NT_HEADERS64",
+      "!PhysicalAddress",
+      "!VirtualSize",
+      "!_M128A",
+      "!_matherr",
+      "!fflush",
+      "!malloc",
+      "\"__p___initenv",
+      "\"__p__commode",
+      "\"__p__fmode",
+      "\"_setargv",
+      "\"fprintf",
+      "#Sleep"
+    ],
+    "function_names_present_as_strings_named": 67,
+    "function_names_present_as_strings_stripped": 18
+  },
+  "keyword_strings": {
+    "locked": {
+      "named": [
+        "$_InterlockedCompareExchangePointer",
+        "$_InterlockedExchangePointer",
+        "_InterlockedExchangePointer"
+      ],
+      "stripped": []
+    },
+    "flag": {
+      "named": [
+        " JOB_OBJECT_NET_RATE_CONTROL_FLAGS",
+        "2JOB_OBJECT_NET_RATE_CONTROL_FLAGS",
+        "ContextFlags",
+        "EFlags",
+        "ExceptionFlags"
+      ],
+      "stripped": []
+    },
+    "marker": {
+      "named": [
+        "Marker"
+      ],
+      "stripped": [
+        "Marker"
+      ]
+    },
+    "key": {
+      "named": [
+        "#__mingwthr_run_key_dtors",
+        "HKEY__",
+        "RegCloseKey",
+        "RegCreateKeyExA",
+        "___w64_mingwthr_add_key_dtor"
+      ],
+      "stripped": [
+        "RegCloseKey",
+        "RegCreateKeyExA"
+      ]
+    },
+    "registry": {
+      "named": [
+        "dead_registry_write"
+      ],
+      "stripped": []
+    }
+  },
+  "code": {
+    ".text_identical": true,
+    "entry_rva_same": true,
+    "image_base_same": true,
+    "function_table_entries_named": 48,
+    "function_table_entries_stripped": 48,
+    "function_table_identical": true
+  },
+  "focus_functions": [
+    {
+      "name": "main",
+      "in_named_build": true,
+      "in_stripped_build_symbols": false,
+      "address": "0x14000154e",
+      "size_bytes": 39,
+      "code_bytes_identical_in_stripped_build": true,
+      "stripped_build_ghidra_name_would_be": "FUN_14000154e"
+    },
+    {
+      "name": "dead_registry_write",
+      "in_named_build": true,
+      "in_stripped_build_symbols": false,
+      "address": "0x140001490",
+      "size_bytes": 190,
+      "code_bytes_identical_in_stripped_build": true,
+      "stripped_build_ghidra_name_would_be": "FUN_140001490"
+    }
+  ],
+  "ground_truth_file": "./samples/case05-dead-code-dragon/ground_truth.json",
+  "conclusions": [
+    "72 function names visible in the named build are gone from the stripped build, so functions must be identified from code, cross-references and strings instead of names.",
+    "Sections present only in the named build: .debug_abbrev, .debug_aranges, .debug_frame, .debug_info, .debug_line, .debug_line_str, .debug_loclists, .debug_rnglists, .debug_str. These hold debug/symbol information a reverse engineer loses after stripping.",
+    "The import table is identical in both builds, so API-based capability clues are unaffected by stripping.",
+    "73 strings survive stripping (keyword strings still visible: marker, key).",
+    "The .text code and the function table are byte-identical: stripping changed how the program is represented, not what it does.",
+    "2 of 2 focus functions found in the named build have identical code bytes at the same address in the stripped build (only the name is lost)."
+  ]
+}

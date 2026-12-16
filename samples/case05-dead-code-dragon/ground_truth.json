@@ -1,0 +1,12 @@
+{
+  "does": ["prints_text"],
+  "does_not": ["registry_write", "writes_files", "network_activity", "encrypts_files"],
+  "reachable": ["main"],
+  "unreachable": ["dead_registry_write"],
+  "addresses": {"dead_registry_write": "0x140001490", "main": "0x14000154e"},
+  "real_world_case": "Unused functionality left in a program (a common source of false alarms in analysis)",
+  "cve": "",
+  "severity": "",
+  "impact": "",
+  "mitigation": ""
+}

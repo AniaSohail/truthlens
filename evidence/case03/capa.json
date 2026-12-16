@@ -1,0 +1,26 @@
+{
+  "case_id": "case03-kill-switch",
+  "tool": "capa",
+  "facts": {
+    "capabilities": [
+      "allocate or change RW memory",
+      "allocate or change RWX memory",
+      "change memory protection",
+      "contain a thread local storage (.tls) section",
+      "contain loop",
+      "create or open file",
+      "delay execution",
+      "enumerate PE sections",
+      "get thread local storage value",
+      "link function at runtime on Windows",
+      "parse PE header",
+      "query environment variable",
+      "terminate process",
+      "write file on Windows"
+    ],
+    "attack": [
+      "Discovery::System Information Discovery [T1082]",
+      "Execution::Shared Modules [T1129]"
+    ]
+  }
+}

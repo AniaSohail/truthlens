@@ -1,0 +1,9 @@
+{
+  "case_id": "case03-kill-switch",
+  "tool": "yara",
+  "facts": {
+    "matched_rules": [
+      "TL_marker_file"
+    ]
+  }
+}

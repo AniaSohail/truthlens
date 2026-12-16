@@ -1,0 +1,12 @@
+{
+  "does": ["prints_text"],
+  "does_not": ["writes_files", "registry_write", "network_activity", "spawns_process", "encrypts_files"],
+  "reachable": ["main"],
+  "unreachable": [],
+  "addresses": {"main": "0x140001490"},
+  "real_world_case": "none (control sample)",
+  "cve": "",
+  "severity": "",
+  "impact": "",
+  "mitigation": ""
+}

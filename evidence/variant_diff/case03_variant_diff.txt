@@ -1,0 +1,37 @@
+======================================================================
+BUILD-VARIANT DIFFERENTIAL ANALYSIS: case03
+======================================================================
+named_build     ./bins/case03_sym.exe  (266335 bytes)
+                sha256 25ff5c32033b3bf45dcf483aab9f6f28011d2363f8e5ee2a8bb0b06a40c6f3e4
+stripped_build  ./bins/case03.exe  (43520 bytes)
+                sha256 31ea7622052a0b9a300f512cd86b0e8d9aa480d7500e4364f5ee8bd317aa9583
+
+SECTIONS: named=18 stripped=9
+  only in named build   : .debug_abbrev, .debug_aranges, .debug_frame, .debug_info, .debug_line, .debug_line_str, .debug_loclists, .debug_rnglists, .debug_str
+  only in stripped build: none
+  common sections with identical content: 9 of 9
+
+SYMBOLS: function symbols named=131 stripped=0
+
+IMPORTS: named=52 stripped=52 identical=True
+
+STRINGS: named=1333 stripped=109 common=109 only-in-named=1224 only-in-stripped=0
+  keyword 'locked': named=['!_InterlockedExchange', '!_InterlockedExchangePointer'] | stripped=[]
+  keyword 'kill': named=['%s\\truthlens_kill.flag', 'Kill flag found. Exiting.'] | stripped=['%s\\truthlens_kill.flag', 'Kill flag found. Exiting.']
+  keyword 'flag': named=[' JOB_OBJECT_NET_RATE_CONTROL_FLAGS', '%s\\truthlens_kill.flag'] | stripped=['%s\\truthlens_kill.flag', 'Kill flag found. Exiting.']
+  keyword 'marker': named=['%s\\truthlens_marker_case03.txt', 'marker'] | stripped=['%s\\truthlens_marker_case03.txt']
+  keyword 'key': named=['#__mingwthr_run_key_dtors', '___w64_mingwthr_add_key_dtor'] | stripped=[]
+
+CODE: .text identical=True, entry point same=True, function table identical=True
+FOCUS FUNCTIONS:
+  main                   named build: True  address=0x140001545    identical bytes in stripped build: True  (stripped build shows: FUN_140001545)
+  file_exists            named build: True  address=0x140001490    identical bytes in stripped build: True  (stripped build shows: FUN_140001490)
+  run_routine            named build: True  address=0x1400014d8    identical bytes in stripped build: True  (stripped build shows: FUN_1400014d8)
+
+WHAT THIS MEANS (generated from the measurements above):
+  - 131 function names visible in the named build are gone from the stripped build, so functions must be identified from code, cross-references and strings instead of names.
+  - Sections present only in the named build: .debug_abbrev, .debug_aranges, .debug_frame, .debug_info, .debug_line, .debug_line_str, .debug_loclists, .debug_rnglists, .debug_str. These hold debug/symbol information a reverse engineer loses after stripping.
+  - The import table is identical in both builds, so API-based capability clues are unaffected by stripping.
+  - 109 strings survive stripping (keyword strings still visible: kill, flag, marker).
+  - The .text code and the function table are byte-identical: stripping changed how the program is represented, not what it does.
+  - 3 of 3 focus functions found in the named build have identical code bytes at the same address in the stripped build (only the name is lost).

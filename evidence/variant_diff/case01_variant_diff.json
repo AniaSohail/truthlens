@@ -1,0 +1,274 @@
+{
+  "case": "case01",
+  "generated": "2026-12-13T13:14:33",
+  "files": {
+    "named_build": {
+      "path": "./bins/case01_sym.exe",
+      "size": 252962,
+      "sha256": "725e30ac425f403de2f8aaf2507dacd3d7738e544db767796f3315ce82d6ac72"
+    },
+    "stripped_build": {
+      "path": "./bins/case01.exe",
+      "size": 40448,
+      "sha256": "ae6a60c4c2b7f46fb09639179a5050befd84cb605738e9da365b233dd15a8f90"
+    }
+  },
+  "sections": {
+    "only_in_named": [
+      ".debug_abbrev",
+      ".debug_aranges",
+      ".debug_frame",
+      ".debug_info",
+      ".debug_line",
+      ".debug_line_str",
+      ".debug_loclists",
+      ".debug_rnglists",
+      ".debug_str"
+    ],
+    "only_in_stripped": [],
+    "common": [
+      {
+        "name": ".text",
+        "perms_named": "R-X",
+        "perms_stripped": "R-X",
+        "rva_same": true,
+        "rawsize_named": 28160,
+        "rawsize_stripped": 28160,
+        "content_identical": true
+      },
+      {
+        "name": ".data",
+        "perms_named": "RW-",
+        "perms_stripped": "RW-",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      },
+      {
+        "name": ".rdata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 4096,
+        "rawsize_stripped": 4096,
+        "content_identical": true
+      },
+      {
+        "name": ".pdata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 1536,
+        "rawsize_stripped": 1536,
+        "content_identical": true
+      },
+      {
+        "name": ".xdata",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 1536,
+        "rawsize_stripped": 1536,
+        "content_identical": true
+      },
+      {
+        "name": ".bss",
+        "perms_named": "RW-",
+        "perms_stripped": "RW-",
+        "rva_same": true,
+        "rawsize_named": 0,
+        "rawsize_stripped": 0,
+        "content_identical": true
+      },
+      {
+        "name": ".idata",
+        "perms_named": "RW-",
+        "perms_stripped": "RW-",
+        "rva_same": true,
+        "rawsize_named": 2048,
+        "rawsize_stripped": 2048,
+        "content_identical": true
+      },
+      {
+        "name": ".CRT",
+        "perms_named": "RW-",
+        "perms_stripped": "RW-",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      },
+      {
+        "name": ".tls",
+        "perms_named": "RW-",
+        "perms_stripped": "RW-",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      },
+      {
+        "name": ".reloc",
+        "perms_named": "R--",
+        "perms_stripped": "R--",
+        "rva_same": true,
+        "rawsize_named": 512,
+        "rawsize_stripped": 512,
+        "content_identical": true
+      }
+    ],
+    "count_named": 19,
+    "count_stripped": 10
+  },
+  "symbols": {
+    "function_symbols_named_build": 128,
+    "function_symbols_stripped_build": 0,
+    "coff_symbol_table_stripped_build": false
+  },
+  "imports": {
+    "named_count": 47,
+    "stripped_count": 47,
+    "only_in_named": [],
+    "only_in_stripped": [],
+    "identical": true
+  },
+  "strings": {
+    "named_count": 1298,
+    "stripped_count": 98,
+    "common_count": 98,
+    "only_in_named_count": 1200,
+    "only_in_stripped_count": 0,
+    "only_in_named_examples": [
+      " &2$#'3%",
+      " <.JJJ",
+      " __bigtens_D2A",
+      " __tens_D2A",
+      " __tinytens_D2A",
+      " expression",
+      "\"_IMAGE_NT_HEADERS64",
+      "\"__main",
+      "\"_cexit",
+      "\"_fpreset",
+      "\"_pei386_runtime_relocator",
+      "\"memcpy",
+      "\"tagCOINITBASE",
+      "#_InterlockedExchange",
+      "#__cmp_D2A"
+    ],
+    "function_names_present_as_strings_named": 122,
+    "function_names_present_as_strings_stripped": 25
+  },
+  "keyword_strings": {
+    "encrypt": {
+      "named": [
+        "Your files have been encrypted. Send 0.5 bitcoin to recover them.",
+        "fake_encrypt_buffer",
+        "samples/case01-fake-encryptor",
+        "samples/case01-fake-encryptor/source.c"
+      ],
+      "stripped": [
+        "Your files have been encrypted. Send 0.5 bitcoin to recover them."
+      ]
+    },
+    "ransom": {
+      "named": [
+        "ransom_banner",
+        "ransom_ext",
+        "ransom_key_0123456789abcdef"
+      ],
+      "stripped": [
+        "ransom_key_0123456789abcdef"
+      ]
+    },
+    "locked": {
+      "named": [
+        "#_InterlockedExchange",
+        ",_InterlockedCompareExchangePointer",
+        ",_InterlockedExchangePointer",
+        ".locked",
+        "_InterlockedExchangePointer"
+      ],
+      "stripped": [
+        ".locked"
+      ]
+    },
+    "flag": {
+      "named": [
+        "2JOB_OBJECT_NET_RATE_CONTROL_FLAGS",
+        "3JOB_OBJECT_NET_RATE_CONTROL_FLAGS",
+        "ContextFlags",
+        "EFlags",
+        "ExceptionFlags"
+      ],
+      "stripped": []
+    },
+    "key": {
+      "named": [
+        "$__mingwthr_run_key_dtors",
+        "___w64_mingwthr_add_key_dtor",
+        "___w64_mingwthr_remove_key_dtor",
+        "__mingwthr_key",
+        "__mingwthr_key_t"
+      ],
+      "stripped": [
+        "ransom_key_0123456789abcdef"
+      ]
+    }
+  },
+  "code": {
+    ".text_identical": true,
+    "entry_rva_same": true,
+    "image_base_same": true,
+    "function_table_entries_named": 95,
+    "function_table_entries_stripped": 95,
+    "function_table_identical": true
+  },
+  "focus_functions": [
+    {
+      "name": "main",
+      "in_named_build": true,
+      "in_stripped_build_symbols": false,
+      "address": "0x140001570",
+      "size_bytes": 39,
+      "code_bytes_identical_in_stripped_build": true,
+      "stripped_build_ghidra_name_would_be": "FUN_140001570"
+    },
+    {
+      "name": "fake_encrypt_buffer",
+      "in_named_build": true,
+      "in_stripped_build_symbols": false,
+      "address": "0x1400014d4",
+      "size_bytes": 156,
+      "code_bytes_identical_in_stripped_build": true,
+      "stripped_build_ghidra_name_would_be": "FUN_1400014d4"
+    },
+    {
+      "name": "__main",
+      "in_named_build": true,
+      "in_stripped_build_symbols": false,
+      "address": "0x140001670",
+      "size_bytes": 31,
+      "code_bytes_identical_in_stripped_build": true,
+      "stripped_build_ghidra_name_would_be": "FUN_140001670"
+    },
+    {
+      "name": "printf",
+      "in_named_build": true,
+      "in_stripped_build_symbols": false,
+      "address": "0x140001480",
+      "size_bytes": 84,
+      "code_bytes_identical_in_stripped_build": true,
+      "stripped_build_ghidra_name_would_be": "FUN_140001480"
+    }
+  ],
+  "ground_truth_file": null,
+  "conclusions": [
+    "128 function names visible in the named build are gone from the stripped build, so functions must be identified from code, cross-references and strings instead of names.",
+    "Sections present only in the named build: .debug_abbrev, .debug_aranges, .debug_frame, .debug_info, .debug_line, .debug_line_str, .debug_loclists, .debug_rnglists, .debug_str. These hold debug/symbol information a reverse engineer loses after stripping.",
+    "The import table is identical in both builds, so API-based capability clues are unaffected by stripping.",
+    "98 strings survive stripping (keyword strings still visible: encrypt, ransom, locked, key).",
+    "The .text code and the function table are byte-identical: stripping changed how the program is represented, not what it does.",
+    "4 of 4 focus functions found in the named build have identical code bytes at the same address in the stripped build (only the name is lost)."
+  ]
+}
